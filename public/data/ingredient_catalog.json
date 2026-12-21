@@ -1,0 +1,1802 @@
+[
+  {
+    "id": "spinach",
+    "name": "spinach",
+    "nameId": "bayam",
+    "category": "fresh",
+    "aliases": [
+      "spinach",
+      "bayam"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "carrot",
+    "name": "carrot",
+    "nameId": "wortel",
+    "category": "fresh",
+    "aliases": [
+      "carrot",
+      "wortel"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "potato",
+    "name": "potato",
+    "nameId": "kentang",
+    "category": "fresh",
+    "aliases": [
+      "potato",
+      "kentang"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tomato",
+    "name": "tomato",
+    "nameId": "tomat",
+    "category": "fresh",
+    "aliases": [
+      "tomato",
+      "tomat"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cucumber",
+    "name": "cucumber",
+    "nameId": "mentimun",
+    "category": "fresh",
+    "aliases": [
+      "cucumber",
+      "mentimun"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "onion",
+    "name": "onion",
+    "nameId": "bawang bombai",
+    "category": "fresh",
+    "aliases": [
+      "onion",
+      "bawang bombai"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "shallot",
+    "name": "shallot",
+    "nameId": "bawang merah",
+    "category": "fresh",
+    "aliases": [
+      "shallot",
+      "bawang merah"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "garlic",
+    "name": "garlic",
+    "nameId": "bawang putih",
+    "category": "fresh",
+    "aliases": [
+      "garlic",
+      "bawang putih"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "ginger",
+    "name": "ginger",
+    "nameId": "jahe",
+    "category": "fresh",
+    "aliases": [
+      "ginger",
+      "jahe"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "turmeric",
+    "name": "turmeric",
+    "nameId": "kunyit",
+    "category": "fresh",
+    "aliases": [
+      "turmeric",
+      "kunyit"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "galangal",
+    "name": "galangal",
+    "nameId": "lengkuas",
+    "category": "fresh",
+    "aliases": [
+      "galangal",
+      "lengkuas"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "lemongrass",
+    "name": "lemongrass",
+    "nameId": "serai",
+    "category": "fresh",
+    "aliases": [
+      "lemongrass",
+      "serai"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "chili",
+    "name": "chili",
+    "nameId": "cabai",
+    "category": "fresh",
+    "aliases": [
+      "chili",
+      "cabai"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "broccoli",
+    "name": "broccoli",
+    "nameId": "brokoli",
+    "category": "fresh",
+    "aliases": [
+      "broccoli",
+      "brokoli"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cauliflower",
+    "name": "cauliflower",
+    "nameId": "kembang kol",
+    "category": "fresh",
+    "aliases": [
+      "cauliflower",
+      "kembang kol"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cabbage",
+    "name": "cabbage",
+    "nameId": "kubis",
+    "category": "fresh",
+    "aliases": [
+      "cabbage",
+      "kubis"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "lettuce",
+    "name": "lettuce",
+    "nameId": "selada",
+    "category": "fresh",
+    "aliases": [
+      "lettuce",
+      "selada"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "kale",
+    "name": "kale",
+    "nameId": "kale",
+    "category": "fresh",
+    "aliases": [
+      "kale",
+      "kale"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "celery",
+    "name": "celery",
+    "nameId": "seledri",
+    "category": "fresh",
+    "aliases": [
+      "celery",
+      "seledri"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "spring-onion",
+    "name": "spring onion",
+    "nameId": "daun bawang",
+    "category": "fresh",
+    "aliases": [
+      "spring onion",
+      "daun bawang"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "green-beans",
+    "name": "green beans",
+    "nameId": "buncis",
+    "category": "fresh",
+    "aliases": [
+      "green beans",
+      "buncis"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "long-beans",
+    "name": "long beans",
+    "nameId": "kacang panjang",
+    "category": "fresh",
+    "aliases": [
+      "long beans",
+      "kacang panjang"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "eggplant",
+    "name": "eggplant",
+    "nameId": "terong",
+    "category": "fresh",
+    "aliases": [
+      "eggplant",
+      "terong"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "zucchini",
+    "name": "zucchini",
+    "nameId": "zukini",
+    "category": "fresh",
+    "aliases": [
+      "zucchini",
+      "zukini"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "bell-pepper",
+    "name": "bell pepper",
+    "nameId": "paprika",
+    "category": "fresh",
+    "aliases": [
+      "bell pepper",
+      "paprika"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "corn",
+    "name": "corn",
+    "nameId": "jagung",
+    "category": "fresh",
+    "aliases": [
+      "corn",
+      "jagung"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "bean-sprouts",
+    "name": "bean sprouts",
+    "nameId": "tauge",
+    "category": "fresh",
+    "aliases": [
+      "bean sprouts",
+      "tauge"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "water-spinach",
+    "name": "water spinach",
+    "nameId": "kangkung",
+    "category": "fresh",
+    "aliases": [
+      "water spinach",
+      "kangkung"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "bok-choy",
+    "name": "bok choy",
+    "nameId": "pakcoy",
+    "category": "fresh",
+    "aliases": [
+      "bok choy",
+      "pakcoy"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "chayote",
+    "name": "chayote",
+    "nameId": "labu siam",
+    "category": "fresh",
+    "aliases": [
+      "chayote",
+      "labu siam"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "pumpkin",
+    "name": "pumpkin",
+    "nameId": "labu kuning",
+    "category": "fresh",
+    "aliases": [
+      "pumpkin",
+      "labu kuning"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "sweet-potato",
+    "name": "sweet potato",
+    "nameId": "ubi jalar",
+    "category": "fresh",
+    "aliases": [
+      "sweet potato",
+      "ubi jalar"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cassava",
+    "name": "cassava",
+    "nameId": "singkong",
+    "category": "fresh",
+    "aliases": [
+      "cassava",
+      "singkong"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "mushroom",
+    "name": "mushroom",
+    "nameId": "jamur",
+    "category": "fresh",
+    "aliases": [
+      "mushroom",
+      "jamur"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "shiitake",
+    "name": "shiitake",
+    "nameId": "jamur shiitake",
+    "category": "fresh",
+    "aliases": [
+      "shiitake",
+      "jamur shiitake"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "oyster-mushroom",
+    "name": "oyster mushroom",
+    "nameId": "jamur tiram",
+    "category": "fresh",
+    "aliases": [
+      "oyster mushroom",
+      "jamur tiram"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "avocado",
+    "name": "avocado",
+    "nameId": "alpukat",
+    "category": "fresh",
+    "aliases": [
+      "avocado",
+      "alpukat"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "banana",
+    "name": "banana",
+    "nameId": "pisang",
+    "category": "fresh",
+    "aliases": [
+      "banana",
+      "pisang"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "apple",
+    "name": "apple",
+    "nameId": "apel",
+    "category": "fresh",
+    "aliases": [
+      "apple",
+      "apel"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "orange",
+    "name": "orange",
+    "nameId": "jeruk",
+    "category": "fresh",
+    "aliases": [
+      "orange",
+      "jeruk"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "mango",
+    "name": "mango",
+    "nameId": "mangga",
+    "category": "fresh",
+    "aliases": [
+      "mango",
+      "mangga"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "papaya",
+    "name": "papaya",
+    "nameId": "pepaya",
+    "category": "fresh",
+    "aliases": [
+      "papaya",
+      "pepaya"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "pineapple",
+    "name": "pineapple",
+    "nameId": "nanas",
+    "category": "fresh",
+    "aliases": [
+      "pineapple",
+      "nanas"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "watermelon",
+    "name": "watermelon",
+    "nameId": "semangka",
+    "category": "fresh",
+    "aliases": [
+      "watermelon",
+      "semangka"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "melon",
+    "name": "melon",
+    "nameId": "melon",
+    "category": "fresh",
+    "aliases": [
+      "melon",
+      "melon"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "pear",
+    "name": "pear",
+    "nameId": "pir",
+    "category": "fresh",
+    "aliases": [
+      "pear",
+      "pir"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "grapes",
+    "name": "grapes",
+    "nameId": "anggur",
+    "category": "fresh",
+    "aliases": [
+      "grapes",
+      "anggur"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "strawberry",
+    "name": "strawberry",
+    "nameId": "stroberi",
+    "category": "fresh",
+    "aliases": [
+      "strawberry",
+      "stroberi"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "lemon",
+    "name": "lemon",
+    "nameId": "lemon",
+    "category": "fresh",
+    "aliases": [
+      "lemon",
+      "lemon"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "lime",
+    "name": "lime",
+    "nameId": "jeruk nipis",
+    "category": "fresh",
+    "aliases": [
+      "lime",
+      "jeruk nipis"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "guava",
+    "name": "guava",
+    "nameId": "jambu biji",
+    "category": "fresh",
+    "aliases": [
+      "guava",
+      "jambu biji"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "dragon-fruit",
+    "name": "dragon fruit",
+    "nameId": "buah naga",
+    "category": "fresh",
+    "aliases": [
+      "dragon fruit",
+      "buah naga"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "chicken-breast",
+    "name": "chicken breast",
+    "nameId": "dada ayam",
+    "category": "fresh",
+    "aliases": [
+      "chicken breast",
+      "dada ayam"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "chicken-thigh",
+    "name": "chicken thigh",
+    "nameId": "paha ayam",
+    "category": "fresh",
+    "aliases": [
+      "chicken thigh",
+      "paha ayam"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "ground-beef",
+    "name": "ground beef",
+    "nameId": "daging sapi giling",
+    "category": "fresh",
+    "aliases": [
+      "ground beef",
+      "daging sapi giling"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "partial"
+  },
+  {
+    "id": "beef-steak",
+    "name": "beef steak",
+    "nameId": "steik sapi",
+    "category": "fresh",
+    "aliases": [
+      "beef steak",
+      "steik sapi"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "partial"
+  },
+  {
+    "id": "pork-chop",
+    "name": "pork chop",
+    "nameId": "daging babi potong",
+    "category": "fresh",
+    "aliases": [
+      "pork chop",
+      "daging babi potong"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "partial"
+  },
+  {
+    "id": "salmon",
+    "name": "salmon",
+    "nameId": "salmon",
+    "category": "fresh",
+    "aliases": [
+      "salmon",
+      "salmon"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tuna-steak",
+    "name": "tuna steak",
+    "nameId": "steik tuna",
+    "category": "fresh",
+    "aliases": [
+      "tuna steak",
+      "steik tuna"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "shrimp",
+    "name": "shrimp",
+    "nameId": "udang",
+    "category": "fresh",
+    "aliases": [
+      "shrimp",
+      "udang"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "squid",
+    "name": "squid",
+    "nameId": "cumi",
+    "category": "fresh",
+    "aliases": [
+      "squid",
+      "cumi"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "egg",
+    "name": "egg",
+    "nameId": "telur",
+    "category": "fresh",
+    "aliases": [
+      "egg",
+      "telur"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tofu",
+    "name": "tofu",
+    "nameId": "tahu",
+    "category": "fresh",
+    "aliases": [
+      "tofu",
+      "tahu"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tempeh",
+    "name": "tempeh",
+    "nameId": "tempe",
+    "category": "fresh",
+    "aliases": [
+      "tempeh",
+      "tempe"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cilantro",
+    "name": "cilantro",
+    "nameId": "daun ketumbar",
+    "category": "fresh",
+    "aliases": [
+      "cilantro",
+      "daun ketumbar"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "basil",
+    "name": "basil",
+    "nameId": "basil",
+    "category": "fresh",
+    "aliases": [
+      "basil",
+      "basil"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "mint",
+    "name": "mint",
+    "nameId": "daun mint",
+    "category": "fresh",
+    "aliases": [
+      "mint",
+      "daun mint"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "parsley",
+    "name": "parsley",
+    "nameId": "peterseli",
+    "category": "fresh",
+    "aliases": [
+      "parsley",
+      "peterseli"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "okra",
+    "name": "okra",
+    "nameId": "okra",
+    "category": "fresh",
+    "aliases": [
+      "okra",
+      "okra"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "radish",
+    "name": "radish",
+    "nameId": "lobak",
+    "category": "fresh",
+    "aliases": [
+      "radish",
+      "lobak"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-chickpeas",
+    "name": "canned chickpeas",
+    "nameId": "kacang arab kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned chickpeas",
+      "kacang arab kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-kidney-beans",
+    "name": "canned kidney beans",
+    "nameId": "kacang merah kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned kidney beans",
+      "kacang merah kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-black-beans",
+    "name": "canned black beans",
+    "nameId": "kacang hitam kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned black beans",
+      "kacang hitam kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-white-beans",
+    "name": "canned white beans",
+    "nameId": "kacang putih kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned white beans",
+      "kacang putih kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-lentils",
+    "name": "canned lentils",
+    "nameId": "lentil kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned lentils",
+      "lentil kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-tuna",
+    "name": "canned tuna",
+    "nameId": "tuna kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned tuna",
+      "tuna kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-sardines",
+    "name": "canned sardines",
+    "nameId": "sarden kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned sardines",
+      "sarden kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-mackerel",
+    "name": "canned mackerel",
+    "nameId": "makarel kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned mackerel",
+      "makarel kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-salmon",
+    "name": "canned salmon",
+    "nameId": "salmon kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned salmon",
+      "salmon kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-corn",
+    "name": "canned corn",
+    "nameId": "jagung kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned corn",
+      "jagung kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-peas",
+    "name": "canned peas",
+    "nameId": "kacang polong kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned peas",
+      "kacang polong kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-carrots",
+    "name": "canned carrots",
+    "nameId": "wortel kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned carrots",
+      "wortel kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-tomatoes",
+    "name": "canned tomatoes",
+    "nameId": "tomat kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned tomatoes",
+      "tomat kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tomato-paste",
+    "name": "tomato paste",
+    "nameId": "pasta tomat",
+    "category": "canned",
+    "aliases": [
+      "tomato paste",
+      "pasta tomat"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-mushrooms",
+    "name": "canned mushrooms",
+    "nameId": "jamur kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned mushrooms",
+      "jamur kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-pineapple",
+    "name": "canned pineapple",
+    "nameId": "nanas kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned pineapple",
+      "nanas kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-peaches",
+    "name": "canned peaches",
+    "nameId": "persik kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned peaches",
+      "persik kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-pears",
+    "name": "canned pears",
+    "nameId": "pir kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned pears",
+      "pir kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-coconut-milk",
+    "name": "canned coconut milk",
+    "nameId": "santan kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned coconut milk",
+      "santan kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-evaporated-milk",
+    "name": "canned evaporated milk",
+    "nameId": "susu evaporasi kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned evaporated milk",
+      "susu evaporasi kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-condensed-milk",
+    "name": "canned condensed milk",
+    "nameId": "susu kental manis kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned condensed milk",
+      "susu kental manis kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-soup",
+    "name": "canned soup",
+    "nameId": "sup kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned soup",
+      "sup kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-corned-beef",
+    "name": "canned corned beef",
+    "nameId": "kornet kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned corned beef",
+      "kornet kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-bamboo-shoots",
+    "name": "canned bamboo shoots",
+    "nameId": "rebung kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned bamboo shoots",
+      "rebung kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "canned-water-chestnuts",
+    "name": "canned water chestnuts",
+    "nameId": "water chestnut kaleng",
+    "category": "canned",
+    "aliases": [
+      "canned water chestnuts",
+      "water chestnut kaleng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "rice",
+    "name": "rice",
+    "nameId": "beras",
+    "category": "packaged",
+    "aliases": [
+      "rice",
+      "beras"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "pasta",
+    "name": "pasta",
+    "nameId": "pasta",
+    "category": "packaged",
+    "aliases": [
+      "pasta",
+      "pasta"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "spaghetti",
+    "name": "spaghetti",
+    "nameId": "spageti",
+    "category": "packaged",
+    "aliases": [
+      "spaghetti",
+      "spageti"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "instant-noodles",
+    "name": "instant noodles",
+    "nameId": "mi instan",
+    "category": "packaged",
+    "aliases": [
+      "instant noodles",
+      "mi instan"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "rice-noodles",
+    "name": "rice noodles",
+    "nameId": "bihun",
+    "category": "packaged",
+    "aliases": [
+      "rice noodles",
+      "bihun"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "egg-noodles",
+    "name": "egg noodles",
+    "nameId": "mi telur",
+    "category": "packaged",
+    "aliases": [
+      "egg noodles",
+      "mi telur"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "flour",
+    "name": "flour",
+    "nameId": "tepung terigu",
+    "category": "packaged",
+    "aliases": [
+      "flour",
+      "tepung terigu"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "rice-flour",
+    "name": "rice flour",
+    "nameId": "tepung beras",
+    "category": "packaged",
+    "aliases": [
+      "rice flour",
+      "tepung beras"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tapioca-starch",
+    "name": "tapioca starch",
+    "nameId": "tepung tapioka",
+    "category": "packaged",
+    "aliases": [
+      "tapioca starch",
+      "tepung tapioka"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cornstarch",
+    "name": "cornstarch",
+    "nameId": "tepung maizena",
+    "category": "packaged",
+    "aliases": [
+      "cornstarch",
+      "tepung maizena"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "oats",
+    "name": "oats",
+    "nameId": "havermut",
+    "category": "packaged",
+    "aliases": [
+      "oats",
+      "havermut"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "bread",
+    "name": "bread",
+    "nameId": "roti",
+    "category": "packaged",
+    "aliases": [
+      "bread",
+      "roti"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "tortilla",
+    "name": "tortilla",
+    "nameId": "tortila",
+    "category": "packaged",
+    "aliases": [
+      "tortilla",
+      "tortila"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "breadcrumbs",
+    "name": "breadcrumbs",
+    "nameId": "tepung roti",
+    "category": "packaged",
+    "aliases": [
+      "breadcrumbs",
+      "tepung roti"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "crackers",
+    "name": "crackers",
+    "nameId": "biskuit asin",
+    "category": "packaged",
+    "aliases": [
+      "crackers",
+      "biskuit asin"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cereal",
+    "name": "cereal",
+    "nameId": "sereal",
+    "category": "packaged",
+    "aliases": [
+      "cereal",
+      "sereal"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "dry-lentils",
+    "name": "dry lentils",
+    "nameId": "lentil kering",
+    "category": "packaged",
+    "aliases": [
+      "dry lentils",
+      "lentil kering"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "dry-chickpeas",
+    "name": "dry chickpeas",
+    "nameId": "kacang arab kering",
+    "category": "packaged",
+    "aliases": [
+      "dry chickpeas",
+      "kacang arab kering"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "dry-kidney-beans",
+    "name": "dry kidney beans",
+    "nameId": "kacang merah kering",
+    "category": "packaged",
+    "aliases": [
+      "dry kidney beans",
+      "kacang merah kering"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "peanuts",
+    "name": "peanuts",
+    "nameId": "kacang tanah",
+    "category": "packaged",
+    "aliases": [
+      "peanuts",
+      "kacang tanah"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "almonds",
+    "name": "almonds",
+    "nameId": "almond",
+    "category": "packaged",
+    "aliases": [
+      "almonds",
+      "almond"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cashews",
+    "name": "cashews",
+    "nameId": "kacang mete",
+    "category": "packaged",
+    "aliases": [
+      "cashews",
+      "kacang mete"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "raisins",
+    "name": "raisins",
+    "nameId": "kismis",
+    "category": "packaged",
+    "aliases": [
+      "raisins",
+      "kismis"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "uht-milk",
+    "name": "uht milk",
+    "nameId": "susu UHT",
+    "category": "packaged",
+    "aliases": [
+      "uht milk",
+      "susu UHT"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "pasteurized-milk",
+    "name": "pasteurized milk",
+    "nameId": "susu pasteurisasi",
+    "category": "packaged",
+    "aliases": [
+      "pasteurized milk",
+      "susu pasteurisasi"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "yogurt",
+    "name": "yogurt",
+    "nameId": "yogurt",
+    "category": "packaged",
+    "aliases": [
+      "yogurt",
+      "yogurt"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cheddar",
+    "name": "cheddar",
+    "nameId": "keju cheddar",
+    "category": "packaged",
+    "aliases": [
+      "cheddar",
+      "keju cheddar"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "mozzarella",
+    "name": "mozzarella",
+    "nameId": "keju mozzarella",
+    "category": "packaged",
+    "aliases": [
+      "mozzarella",
+      "keju mozzarella"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "butter",
+    "name": "butter",
+    "nameId": "mentega",
+    "category": "packaged",
+    "aliases": [
+      "butter",
+      "mentega"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "hot-dogs",
+    "name": "hot dogs",
+    "nameId": "sosis hot dog",
+    "category": "packaged",
+    "aliases": [
+      "hot dogs",
+      "sosis hot dog"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "partial"
+  },
+  {
+    "id": "luncheon-meat",
+    "name": "luncheon meat",
+    "nameId": "daging luncheon",
+    "category": "packaged",
+    "aliases": [
+      "luncheon meat",
+      "daging luncheon"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "partial"
+  },
+  {
+    "id": "frozen-peas",
+    "name": "frozen peas",
+    "nameId": "kacang polong beku",
+    "category": "packaged",
+    "aliases": [
+      "frozen peas",
+      "kacang polong beku"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "frozen-corn",
+    "name": "frozen corn",
+    "nameId": "jagung beku",
+    "category": "packaged",
+    "aliases": [
+      "frozen corn",
+      "jagung beku"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "frozen-nuggets",
+    "name": "frozen nuggets",
+    "nameId": "naget beku",
+    "category": "packaged",
+    "aliases": [
+      "frozen nuggets",
+      "naget beku"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "liquid-egg-substitute",
+    "name": "liquid egg substitute",
+    "nameId": "pengganti telur cair",
+    "category": "packaged",
+    "aliases": [
+      "liquid egg substitute",
+      "pengganti telur cair"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "soy-sauce",
+    "name": "soy sauce",
+    "nameId": "kecap asin",
+    "category": "condiment",
+    "aliases": [
+      "soy sauce",
+      "kecap asin"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "sweet-soy-sauce",
+    "name": "sweet soy sauce",
+    "nameId": "kecap manis",
+    "category": "condiment",
+    "aliases": [
+      "sweet soy sauce",
+      "kecap manis"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "fish-sauce",
+    "name": "fish sauce",
+    "nameId": "kecap ikan",
+    "category": "condiment",
+    "aliases": [
+      "fish sauce",
+      "kecap ikan"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "oyster-sauce",
+    "name": "oyster sauce",
+    "nameId": "saus tiram",
+    "category": "condiment",
+    "aliases": [
+      "oyster sauce",
+      "saus tiram"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "chili-sauce",
+    "name": "chili sauce",
+    "nameId": "saus sambal",
+    "category": "condiment",
+    "aliases": [
+      "chili sauce",
+      "saus sambal"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "ketchup",
+    "name": "ketchup",
+    "nameId": "saus tomat",
+    "category": "condiment",
+    "aliases": [
+      "ketchup",
+      "saus tomat"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "mayonnaise",
+    "name": "mayonnaise",
+    "nameId": "mayones",
+    "category": "condiment",
+    "aliases": [
+      "mayonnaise",
+      "mayones"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "mustard",
+    "name": "mustard",
+    "nameId": "mustar",
+    "category": "condiment",
+    "aliases": [
+      "mustard",
+      "mustar"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "vinegar",
+    "name": "vinegar",
+    "nameId": "cuka",
+    "category": "condiment",
+    "aliases": [
+      "vinegar",
+      "cuka"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "olive-oil",
+    "name": "olive oil",
+    "nameId": "minyak zaitun",
+    "category": "condiment",
+    "aliases": [
+      "olive oil",
+      "minyak zaitun"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cooking-oil",
+    "name": "cooking oil",
+    "nameId": "minyak goreng",
+    "category": "condiment",
+    "aliases": [
+      "cooking oil",
+      "minyak goreng"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "sesame-oil",
+    "name": "sesame oil",
+    "nameId": "minyak wijen",
+    "category": "condiment",
+    "aliases": [
+      "sesame oil",
+      "minyak wijen"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "salt",
+    "name": "salt",
+    "nameId": "garam",
+    "category": "condiment",
+    "aliases": [
+      "salt",
+      "garam"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "sugar",
+    "name": "sugar",
+    "nameId": "gula",
+    "category": "condiment",
+    "aliases": [
+      "sugar",
+      "gula"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "black-pepper",
+    "name": "black pepper",
+    "nameId": "lada hitam",
+    "category": "condiment",
+    "aliases": [
+      "black pepper",
+      "lada hitam"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "curry-powder",
+    "name": "curry powder",
+    "nameId": "bubuk kari",
+    "category": "condiment",
+    "aliases": [
+      "curry powder",
+      "bubuk kari"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "cumin",
+    "name": "cumin",
+    "nameId": "jintan",
+    "category": "condiment",
+    "aliases": [
+      "cumin",
+      "jintan"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "coriander-powder",
+    "name": "coriander powder",
+    "nameId": "ketumbar bubuk",
+    "category": "condiment",
+    "aliases": [
+      "coriander powder",
+      "ketumbar bubuk"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "paprika-powder",
+    "name": "paprika powder",
+    "nameId": "paprika bubuk",
+    "category": "condiment",
+    "aliases": [
+      "paprika powder",
+      "paprika bubuk"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  },
+  {
+    "id": "shrimp-paste",
+    "name": "shrimp paste",
+    "nameId": "terasi",
+    "category": "condiment",
+    "aliases": [
+      "shrimp paste",
+      "terasi"
+    ],
+    "provenance": "curated_catalog",
+    "shelfLifeStatus": "unknown"
+  }
+]

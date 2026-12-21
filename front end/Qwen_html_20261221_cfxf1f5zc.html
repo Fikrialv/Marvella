@@ -1,0 +1,2717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Pantry Triage — Less waste. More taste.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+  tailwind.config = {
+    theme: {
+      extend: {
+        colors: {
+          forest: { DEFAULT: '#245C43', deep: '#173D2C', soft: '#2E7354' },
+          sage: { DEFAULT: '#DCE8D8', light: '#EAF2E6' },
+          cream: { DEFAULT: '#F8F7F2', warm: '#F3F1E8' },
+          lime: { DEFAULT: '#D9ED92', deep: '#B8D66A' },
+          ink: { DEFAULT: '#202B25', soft: '#647067', mute: '#78818A' },
+          line: '#E2E7DF',
+          crit: '#DC4545',
+          warn: '#D99B28',
+          ok: '#39845B',
+        },
+        fontFamily: {
+          sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          display: ['"Plus Jakarta Sans"', 'Inter', 'sans-serif'],
+          mono: ['"JetBrains Mono"', 'monospace'],
+        },
+        boxShadow: {
+          'soft': '0 1px 2px rgba(23,61,44,0.04), 0 4px 16px rgba(23,61,44,0.05)',
+          'lift': '0 4px 12px rgba(23,61,44,0.08), 0 16px 40px rgba(23,61,44,0.08)',
+          'focus': '0 0 0 3px rgba(36,92,67,0.18)',
+        },
+        animation: {
+          'fade-in': 'fadeIn 0.3s ease-out',
+          'slide-up': 'slideUp 0.35s cubic-bezier(0.22,1,0.36,1)',
+          'pop': 'pop 0.25s cubic-bezier(0.34,1.56,0.64,1)',
+          'pulse-soft': 'pulseSoft 2.4s ease-in-out infinite',
+          'cliff': 'cliff 1.2s cubic-bezier(0.22,1,0.36,1)',
+        },
+        keyframes: {
+          fadeIn: { '0%': { opacity: 0 }, '100%': { opacity: 1 } },
+          slideUp: { '0%': { opacity: 0, transform: 'translateY(12px)' }, '100%': { opacity: 1, transform: 'translateY(0)' } },
+          pop: { '0%': { opacity: 0, transform: 'scale(0.92)' }, '100%': { opacity: 1, transform: 'scale(1)' } },
+          pulseSoft: { '0%,100%': { opacity: 1 }, '50%': { opacity: 0.6 } },
+          cliff: { '0%': { transform: 'translateX(-100%)' }, '100%': { transform: 'translateX(0)' } },
+        }
+      }
+    }
+  }
+</script>
+<script src="https://unpkg.com/react@18/umd/react.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js" crossorigin></script>
+<script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+<script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+<style>
+  html, body { background: #F8F7F2; color: #202B25; font-family: 'Plus Jakarta Sans', Inter, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+  * { -webkit-tap-highlight-color: transparent; }
+  ::selection { background: #D9ED92; color: #173D2C; }
+  .scrollbar-thin::-webkit-scrollbar { width: 6px; height: 6px; }
+  .scrollbar-thin::-webkit-scrollbar-thumb { background: #E2E7DF; border-radius: 3px; }
+  .scrollbar-thin::-webkit-scrollbar-track { background: transparent; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  .font-display { font-family: 'Plus Jakarta Sans', sans-serif; letter-spacing: -0.01em; }
+  .grain { background-image: radial-gradient(rgba(36,92,67,0.035) 1px, transparent 1px); background-size: 3px 3px; }
+  .ring-ink { box-shadow: 0 0 0 1px #E2E7DF inset; }
+  .btn-press { transition: transform 0.12s ease, box-shadow 0.12s ease; }
+  .btn-press:active { transform: translateY(1px); }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 500; }
+  .divider-dot::before { content: "•"; margin: 0 6px; color: #647067; }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+  }
+  .gradient-forest { background: linear-gradient(135deg, #245C43 0%, #173D2C 100%); }
+  .gradient-sage { background: linear-gradient(135deg, #DCE8D8 0%, #EAF2E6 100%); }
+  .gradient-warm { background: linear-gradient(180deg, #F8F7F2 0%, #F3F1E8 100%); }
+  .text-gradient { background: linear-gradient(135deg, #245C43 0%, #39845B 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .bento { display: grid; gap: 16px; }
+  @media (min-width: 768px) {
+    .bento-hero { grid-template-columns: 2fr 1fr; grid-template-rows: auto auto; }
+    .bento-hero > :nth-child(1) { grid-row: span 2; }
+  }
+  .cliff-line { stroke-dasharray: 4 4; }
+  .timeline-bar { background: linear-gradient(90deg, #39845B 0%, #D9ED92 50%, #D99B28 80%, #DC4545 100%); }
+  .timeline-bar-opened { background: linear-gradient(90deg, #39845B 0%, #D99B28 60%, #DC4545 100%); }
+  input, textarea, select, button { font-family: inherit; }
+  .focus-ring:focus-visible { outline: none; box-shadow: 0 0 0 3px rgba(36,92,67,0.22); }
+  .card-hover { transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease; }
+  .card-hover:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(23,61,44,0.08); }
+  .dot-pulse { position: relative; }
+  .dot-pulse::after { content: ''; position: absolute; inset: -3px; border-radius: 999px; background: currentColor; opacity: 0.3; animation: pulseSoft 2s ease-in-out infinite; }
+  .tab-active { background: #245C43; color: white; }
+  .tab-inactive { background: transparent; color: #647067; }
+  .tab-inactive:hover { background: #EAF2E6; color: #202B25; }
+  .urgency-critical { background: #FDEAEA; color: #B91C1C; border-color: #F5C6C6; }
+  .urgency-warning { background: #FEF3D9; color: #92400E; border-color: #F5DFA0; }
+  .urgency-stable { background: #E6F4EC; color: #166534; border-color: #BFE3CB; }
+  .urgency-past { background: #F3E8FF; color: #6B21A8; border-color: #DCC8F0; }
+  .urgency-unknown { background: #F1F5F9; color: #475569; border-color: #CBD5E1; }
+  .modal-backdrop { background: rgba(23,61,44,0.35); backdrop-filter: blur(4px); }
+  .pip-bubble { background: linear-gradient(135deg, #FFFFFF 0%, #F8F7F2 100%); }
+  .pip-avatar { background: linear-gradient(135deg, #D9ED92 0%, #245C43 100%); }
+  .recipe-img { background: linear-gradient(135deg, #DCE8D8 0%, #F8F7F2 100%); }
+</style>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel" data-presets="react">
+/* ============================================================
+   PANTRY TRIAGE — Zero-Friction Decay Engine
+   Code Olympics Winter Championship 2026 · Lane 4 Freestyle
+   ============================================================ */
+
+const { useState, useEffect, useMemo, useRef, useCallback, createContext, useContext } = React;
+
+/* ---------- ICON WRAPPER ---------- */
+const Icon = ({ name, size = 18, className = '', strokeWidth = 1.8 }) => {
+  const ref = useRef(null);
+  useEffect(() => {
+    if (ref.current && window.lucide) {
+      ref.current.innerHTML = '';
+      const svg = window.lucide.createElement(window.lucide.icons[name] || window.lucide.icons.Circle);
+      svg.setAttribute('width', size);
+      svg.setAttribute('height', size);
+      svg.setAttribute('stroke-width', strokeWidth);
+      ref.current.appendChild(svg);
+    }
+  }, [name, size, strokeWidth]);
+  return <span ref={ref} className={`inline-flex items-center justify-center ${className}`} />;
+};
+
+/* ---------- DATASETS (embedded, deterministic) ---------- */
+const INGREDIENT_CATALOG = [
+  { id: 'eggs', name: 'Eggs', alias: 'Telur', category: 'Protein', storage: 'fridge', emoji: '🥚' },
+  { id: 'milk', name: 'Milk', alias: 'Susu', category: 'Dairy', storage: 'fridge', emoji: '🥛' },
+  { id: 'chicken', name: 'Chicken', alias: 'Ayam', category: 'Protein', storage: 'fridge', emoji: '🍗' },
+  { id: 'tofu', name: 'Tofu', alias: 'Tahu', category: 'Protein', storage: 'fridge', emoji: '🟨' },
+  { id: 'tempeh', name: 'Tempeh', alias: 'Tempe', category: 'Protein', storage: 'fridge', emoji: '🟫' },
+  { id: 'rice', name: 'Rice (cooked)', alias: 'Nasi', category: 'Grain', storage: 'fridge', emoji: '🍚' },
+  { id: 'onion', name: 'Onion', alias: 'Bawang Bombay', category: 'Vegetable', storage: 'pantry', emoji: '🧅' },
+  { id: 'garlic', name: 'Garlic', alias: 'Bawang Putih', category: 'Vegetable', storage: 'pantry', emoji: '🧄' },
+  { id: 'tomato', name: 'Tomato', alias: 'Tomat', category: 'Vegetable', storage: 'fridge', emoji: '🍅' },
+  { id: 'carrot', name: 'Carrot', alias: 'Wortel', category: 'Vegetable', storage: 'fridge', emoji: '🥕' },
+  { id: 'cabbage', name: 'Cabbage', alias: 'Kubis', category: 'Vegetable', storage: 'fridge', emoji: '🥬' },
+  { id: 'spinach', name: 'Spinach', alias: 'Bayam', category: 'Vegetable', storage: 'fridge', emoji: '🌿' },
+  { id: 'scallion', name: 'Scallion', alias: 'Daun Bawang', category: 'Vegetable', storage: 'fridge', emoji: '🌱' },
+  { id: 'chili', name: 'Chili', alias: 'Cabai', category: 'Vegetable', storage: 'fridge', emoji: '🌶️' },
+  { id: 'ginger', name: 'Ginger', alias: 'Jahe', category: 'Vegetable', storage: 'fridge', emoji: '🫚' },
+  { id: 'potato', name: 'Potato', alias: 'Kentang', category: 'Vegetable', storage: 'pantry', emoji: '🥔' },
+  { id: 'sweet_potato', name: 'Sweet Potato', alias: 'Ubi', category: 'Vegetable', storage: 'pantry', emoji: '🍠' },
+  { id: 'orange', name: 'Orange', alias: 'Jeruk', category: 'Fruit', storage: 'fridge', emoji: '🍊' },
+  { id: 'apple', name: 'Apple', alias: 'Apel', category: 'Fruit', storage: 'fridge', emoji: '🍎' },
+  { id: 'banana', name: 'Banana', alias: 'Pisang', category: 'Fruit', storage: 'pantry', emoji: '🍌' },
+  { id: 'lemon', name: 'Lemon', alias: 'Lemon', category: 'Fruit', storage: 'fridge', emoji: '🍋' },
+  { id: 'bread', name: 'Bread', alias: 'Roti', category: 'Grain', storage: 'pantry', emoji: '🍞' },
+  { id: 'butter', name: 'Butter', alias: 'Mentega', category: 'Dairy', storage: 'fridge', emoji: '🧈' },
+  { id: 'cheese', name: 'Cheese', alias: 'Keju', category: 'Dairy', storage: 'fridge', emoji: '🧀' },
+  { id: 'yogurt', name: 'Yogurt', alias: 'Yogurt', category: 'Dairy', storage: 'fridge', emoji: '🥣' },
+  { id: 'beef', name: 'Beef', alias: 'Daging Sapi', category: 'Protein', storage: 'fridge', emoji: '🥩' },
+  { id: 'fish', name: 'Fish', alias: 'Ikan', category: 'Protein', storage: 'fridge', emoji: '🐟' },
+  { id: 'shrimp', name: 'Shrimp', alias: 'Udang', category: 'Protein', storage: 'fridge', emoji: '🦐' },
+  { id: 'noodles', name: 'Noodles', alias: 'Mie', category: 'Grain', storage: 'pantry', emoji: '🍜' },
+  { id: 'mushroom', name: 'Mushroom', alias: 'Jamur', category: 'Vegetable', storage: 'fridge', emoji: '🍄' },
+  { id: 'corn', name: 'Corn', alias: 'Jagung', category: 'Vegetable', storage: 'fridge', emoji: '🌽' },
+  { id: 'tamarind', name: 'Tamarind', alias: 'Asam Jawa', category: 'Spice', storage: 'pantry', emoji: '🟤' },
+];
+
+const SHELF_LIFE_RULES = {
+  eggs:        { unopened_days: 35, opened_days: null, note: 'Keep refrigerated. Best within 3–5 weeks of pack date.' },
+  milk:        { unopened_days: 7,  opened_days: 4,  note: 'Once opened, consume within 3–5 days.' },
+  chicken:     { unopened_days: 2,  opened_days: 2,  note: 'Raw poultry: 1–2 days refrigerated.' },
+  tofu:        { unopened_days: 7,  opened_days: 4,  note: 'Opened tofu in water: 3–5 days, change water daily.' },
+  tempeh:      { unopened_days: 7,  opened_days: 4,  note: 'Opened tempeh: 3–4 days.' },
+  rice:        { unopened_days: 4,  opened_days: 4,  note: 'Cooked rice: 3–5 days refrigerated.' },
+  onion:       { unopened_days: 30, opened_days: 10, note: 'Whole: weeks. Cut: ~10 days.' },
+  garlic:      { unopened_days: 60, opened_days: 14, note: 'Whole bulb: weeks. Peeled: ~2 weeks.' },
+  tomato:      { unopened_days: 7,  opened_days: 2,  note: 'Ripe tomatoes: 5–7 days. Cut: 2 days.' },
+  carrot:      { unopened_days: 21, opened_days: 14, note: 'Whole: 3 weeks. Cut: 2 weeks.' },
+  cabbage:     { unopened_days: 14, opened_days: 7,  note: 'Whole: 2 weeks. Cut: 1 week.' },
+  spinach:     { unopened_days: 7,  opened_days: 4,  note: 'Leafy greens: 5–7 days.' },
+  scallion:    { unopened_days: 10, opened_days: 7,  note: 'Scallions: 1–2 weeks.' },
+  chili:       { unopened_days: 14, opened_days: 7,  note: 'Fresh chilis: 1–2 weeks.' },
+  ginger:      { unopened_days: 21, opened_days: 14, note: 'Unpeeled: 3 weeks.' },
+  potato:      { unopened_days: 60, opened_days: 30, note: 'Cool, dark place: weeks.' },
+  sweet_potato:{ unopened_days: 45, opened_days: 30, note: 'Cool, dry place.' },
+  orange:      { unopened_days: 14, opened_days: 7,  note: 'Whole: 2 weeks. Cut: 3–4 days.' },
+  apple:       { unopened_days: 30, opened_days: 5,  note: 'Whole: 4 weeks. Cut: 3–5 days.' },
+  banana:      { unopened_days: 5,  opened_days: 2,  note: 'Ripe: 2–5 days.' },
+  lemon:       { unopened_days: 21, opened_days: 7,  note: 'Whole: 3–4 weeks. Cut: 3–4 days.' },
+  bread:       { unopened_days: 7,  opened_days: 5,  note: 'Room temp: 5–7 days.' },
+  butter:      { unopened_days: 60, opened_days: 30, note: 'Opened: 1–2 months refrigerated.' },
+  cheese:      { unopened_days: 21, opened_days: 10, note: 'Hard cheese opened: 1–2 weeks.' },
+  yogurt:      { unopened_days: 10, opened_days: 7,  note: 'Opened: 5–7 days.' },
+  beef:        { unopened_days: 3,  opened_days: 3,  note: 'Raw beef: 3–5 days.' },
+  fish:        { unopened_days: 2,  opened_days: 2,  note: 'Fresh fish: 1–2 days.' },
+  shrimp:      { unopened_days: 2,  opened_days: 2,  note: 'Fresh shrimp: 1–2 days.' },
+  noodles:     { unopened_days: 365,opened_days: 1,  note: 'Dry: months. Cooked: 3–5 days.' },
+  mushroom:    { unopened_days: 7,  opened_days: 5,  note: 'Fresh: 5–7 days.' },
+  corn:        { unopened_days: 5,  opened_days: 3,  note: 'Fresh: 5–7 days. Husked: 1–3 days.' },
+  tamarind:    { unopened_days: 180,opened_days: 60, note: 'Paste: months.' },
+};
+
+const SUBSTITUTIONS = {
+  eggs:    ['Silken tofu (¼ cup per egg)', 'Mashed banana (baking)'],
+  milk:    ['Oat milk', 'Soy milk', 'Coconut milk'],
+  butter:  ['Coconut oil', 'Olive oil', 'Ghee'],
+  cheese:  ['Nutritional yeast', 'Cashew cheese'],
+  chicken: ['Tofu', 'Tempeh', 'Mushrooms'],
+  tofu:    ['Tempeh', 'Chickpeas', 'Paneer'],
+  tempeh:  ['Tofu', 'Seitan', 'Jackfruit'],
+  rice:    ['Quinoa', 'Cauliflower rice', 'Mie'],
+  noodles: ['Rice noodles', 'Zucchini noodles', 'Spaghetti'],
+  tomato:  ['Tomato paste + water', 'Red bell pepper'],
+  spinach: ['Kangkung', 'Swiss chard', 'Cabbage'],
+  scallion:['Chives', 'Regular onion (small amount)'],
+  chili:   ['Black pepper', 'Paprika'],
+  ginger:  ['Galangal', 'Ground ginger (¼ amount)'],
+  garlic:  ['Garlic powder', 'Shallot'],
+  onion:   ['Shallot', 'Leek'],
+  beef:    ['Mushrooms', 'Jackfruit', 'Tempeh'],
+  fish:    ['Tofu', 'Hearts of palm'],
+  shrimp:  ['King oyster mushroom', 'Tofu'],
+  yogurt:  ['Coconut yogurt', 'Sour cream'],
+  bread:   ['Tortilla', 'Lettuce wrap'],
+  potato:  ['Sweet potato', 'Cauliflower'],
+  mushroom:['Zucchini', 'Eggplant'],
+};
+
+const RECIPES = [
+  {
+    id: 'nasi_goreng',
+    name: 'Nasi Goreng',
+    subtitle: 'Indonesian Fried Rice',
+    cuisine: 'Indonesian',
+    duration: 20,
+    tags: ['quick', 'rescue', 'staple'],
+    image: 'https://images.unsplash.com/photo-1603133872878-684f208fb84b?w=800&q=80',
+    ingredients: ['rice', 'eggs', 'garlic', 'scallion', 'chili', 'sweet_potato'],
+    method: [
+      'Heat oil in a wok over high heat.',
+      'Sauté minced garlic and sliced chili until fragrant (~30 seconds).',
+      'Add cold cooked rice, toss to coat with oil.',
+      'Push rice to the side, scramble egg in the wok, then mix through.',
+      'Season with soy sauce, salt, and white pepper.',
+      'Finish with sliced scallions. Serve with krupuk and sliced tomato.'
+    ],
+    source: 'Adapted from Indonesian home cooking tradition.'
+  },
+  {
+    id: 'mie_goreng',
+    name: 'Mie Goreng',
+    subtitle: 'Stir-fried Noodles',
+    cuisine: 'Indonesian',
+    duration: 15,
+    tags: ['quick', 'rescue'],
+    image: 'https://images.unsplash.com/photo-1569718212165-3a8278d5f624?w=800&q=80',
+    ingredients: ['noodles', 'cabbage', 'carrot', 'eggs', 'garlic', 'scallion'],
+    method: [
+      'Boil noodles until just tender, drain and rinse with cold water.',
+      'Heat oil, sauté garlic until fragrant.',
+      'Add shredded cabbage and julienned carrot, stir-fry 2 minutes.',
+      'Push veg aside, scramble egg, then combine.',
+      'Add noodles, sweet soy sauce, salt, and pepper. Toss on high heat.',
+      'Garnish with scallions and fried shallots.'
+    ],
+    source: 'Street-food classic, simplified for home.'
+  },
+  {
+    id: 'sayur_asem',
+    name: 'Sayur Asem',
+    subtitle: 'Sour Vegetable Soup',
+    cuisine: 'Indonesian',
+    duration: 30,
+    tags: ['comfort', 'healthy'],
+    image: 'https://images.unsplash.com/photo-1547592180-85f173990554?w=800&q=80',
+    ingredients: ['corn', 'tamarind', 'onion', 'garlic', 'chili', 'peanut'],
+    method: [
+      'Bring water to a boil with tamarind paste.',
+      'Add bruised lemongrass and galangal.',
+      'Add corn chunks, long beans, and melinjo if available.',
+      'Season with salt and palm sugar.',
+      'Simmer until vegetables are tender.',
+      'Serve hot with rice and sambal.'
+    ],
+    source: 'Betawi traditional recipe.'
+  },
+  {
+    id: 'tofu_stirfry',
+    name: 'Tahu Sayur Stir-fry',
+    subtitle: 'Tofu & Vegetable Stir-fry',
+    cuisine: 'Asian Fusion',
+    duration: 18,
+    tags: ['quick', 'rescue', 'vegetarian'],
+    image: 'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=800&q=80',
+    ingredients: ['tofu', 'cabbage', 'carrot', 'garlic', 'ginger', 'scallion'],
+    method: [
+      'Press tofu, cut into cubes, pan-fry until golden.',
+      'In the same pan, sauté garlic and ginger.',
+      'Add shredded cabbage and julienned carrot.',
+      'Stir-fry 3 minutes until crisp-tender.',
+      'Return tofu, season with soy sauce and a splash of sesame oil.',
+      'Finish with scallions and serve over rice.'
+    ],
+    source: 'Adapted home-style stir-fry.'
+  },
+  {
+    id: 'orak_arik',
+    name: 'Orak-Arik Sayur',
+    subtitle: 'Scrambled Veggie Eggs',
+    cuisine: 'Indonesian',
+    duration: 12,
+    tags: ['quick', 'rescue', 'breakfast'],
+    image: 'https://images.unsplash.com/photo-1525351484163-7529414344d8?w=800&q=80',
+    ingredients: ['eggs', 'cabbage', 'carrot', 'scallion', 'garlic'],
+    method: [
+      'Beat eggs with a pinch of salt.',
+      'Sauté garlic, then add shredded cabbage and carrot.',
+      'Cook until vegetables soften.',
+      'Pour in eggs, scramble gently until just set.',
+      'Finish with scallions.',
+      'Serve with warm rice.'
+    ],
+    source: 'Indonesian home breakfast staple.'
+  },
+  {
+    id: 'pasta_aglio',
+    name: 'Aglio e Olio',
+    subtitle: 'Garlic Olive Oil Pasta',
+    cuisine: 'Italian',
+    duration: 15,
+    tags: ['quick', 'rescue', 'minimal'],
+    image: 'https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?w=800&q=80',
+    ingredients: ['noodles', 'garlic', 'chili', 'scallion'],
+    method: [
+      'Cook pasta in salted water until al dente. Reserve 1 cup pasta water.',
+      'Gently warm olive oil with sliced garlic and chili flakes.',
+      'Do not let garlic brown — just golden.',
+      'Toss pasta into the oil, add splashes of pasta water.',
+      'Emulsify into a glossy sauce.',
+      'Finish with parsley or scallion and a grind of black pepper.'
+    ],
+    source: 'Classic Neapolitan preparation.'
+  },
+  {
+    id: 'egg_toast',
+    name: 'Soft Egg on Toast',
+    subtitle: 'Breakfast Essential',
+    cuisine: 'Western',
+    duration: 8,
+    tags: ['quick', 'breakfast'],
+    image: 'https://images.unsplash.com/photo-1528207776546-36dc0352b45e?w=800&q=80',
+    ingredients: ['eggs', 'bread', 'butter', 'scallion'],
+    method: [
+      'Toast bread until golden.',
+      'Butter generously while warm.',
+      'Soft-boil eggs for 6 minutes, or fry sunny-side.',
+      'Season with salt and pepper.',
+      'Top with sliced scallion or chives.',
+      'Serve immediately.'
+    ],
+    source: 'Classic café breakfast.'
+  },
+  {
+    id: 'chicken_stirfry',
+    name: 'Chicken Vegetable Stir-fry',
+    subtitle: 'Weeknight Dinner',
+    cuisine: 'Asian',
+    duration: 22,
+    tags: ['dinner', 'rescue'],
+    image: 'https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?w=800&q=80',
+    ingredients: ['chicken', 'cabbage', 'carrot', 'garlic', 'ginger', 'scallion'],
+    method: [
+      'Slice chicken thinly, marinate with soy sauce and cornstarch.',
+      'Heat oil until shimmering, sear chicken in batches.',
+      'Remove chicken, stir-fry garlic and ginger.',
+      'Add vegetables, cook 2–3 minutes.',
+      'Return chicken, add sauce, toss to coat.',
+      'Garnish with scallions, serve with rice.'
+    ],
+    source: 'Home-style Asian stir-fry.'
+  },
+  {
+    id: 'tempeh_bacem',
+    name: 'Tempe Bacem',
+    subtitle: 'Sweet Braised Tempeh',
+    cuisine: 'Javanese',
+    duration: 40,
+    tags: ['comfort', 'vegetarian'],
+    image: 'https://images.unsplash.com/photo-1543339308-43e59d6b73a6?w=800&q=80',
+    ingredients: ['tempeh', 'garlic', 'onion', 'ginger', 'tamarind'],
+    method: [
+      'Slice tempeh, blanch briefly.',
+      'Prepare bumbu: blend garlic, shallot, coriander.',
+      'Simmer tempeh with palm sugar, tamarind, and spices.',
+      'Reduce liquid until glazed.',
+      'Optional: pan-fry briefly before serving.',
+      'Serve with rice and sambal.'
+    ],
+    source: 'Traditional Javanese recipe.'
+  },
+  {
+    id: 'veg_soup',
+    name: 'Garden Vegetable Soup',
+    subtitle: 'Warming & Simple',
+    cuisine: 'Global',
+    duration: 25,
+    tags: ['comfort', 'healthy', 'rescue'],
+    image: 'https://images.unsplash.com/photo-1547592166-23ac45744acd?w=800&q=80',
+    ingredients: ['carrot', 'potato', 'onion', 'garlic', 'tomato', 'cabbage'],
+    method: [
+      'Sweat onion and garlic in olive oil.',
+      'Add diced carrot and potato, cook 3 minutes.',
+      'Pour in stock or water, bring to a simmer.',
+      'Add chopped tomato and cabbage.',
+      'Season with salt, pepper, and herbs.',
+      'Simmer 15 minutes until vegetables are tender.'
+    ],
+    source: 'Adapted home-style soup.'
+  },
+];
+
+const DATASET_MANIFEST = {
+  version: '1.0.0',
+  updated: '2026-12-21',
+  sources: [
+    { name: 'USDA FoodData Central', type: 'Shelf-life reference', verified: true },
+    { name: 'FDA Food Code 2022', type: 'Safety guidance', verified: true },
+    { name: 'BPOM RI', type: 'Indonesian food safety', verified: true },
+    { name: 'Recipe adaptation corpus', type: 'Home cooking recipes', verified: true },
+    { name: 'Bilingual alias list', type: 'EN/ID ingredient names', verified: true },
+  ],
+  counts: {
+    ingredients: INGREDIENT_CATALOG.length,
+    shelfLifeRules: Object.keys(SHELF_LIFE_RULES).length,
+    recipes: RECIPES.length,
+    substitutions: Object.keys(SUBSTITUTIONS).length,
+  }
+};
+
+/* ---------- UTILITIES ---------- */
+const today = () => {
+  const d = new Date(); d.setHours(0,0,0,0); return d;
+};
+const addDays = (date, days) => {
+  const d = new Date(date); d.setDate(d.getDate() + days); return d;
+};
+const daysBetween = (a, b) => Math.round((new Date(b) - new Date(a)) / 86400000);
+const formatDate = (d) => {
+  if (!d) return '—';
+  const date = new Date(d);
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+};
+const formatDateShort = (d) => {
+  if (!d) return '—';
+  const date = new Date(d);
+  return date.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+};
+const uid = () => Math.random().toString(36).slice(2, 10) + Date.now().toString(36);
+
+/* ---------- DECAY ENGINE ---------- */
+const computeEffectiveExpiry = (item) => {
+  const rule = SHELF_LIFE_RULES[item.ingredientId];
+  if (!rule) return { effective: item.expiryDate, rule: null, status: 'unknown' };
+  const original = new Date(item.expiryDate);
+  let effective = original;
+  let applied = 'unopened';
+  if (item.opened && item.openedDate && rule.opened_days != null) {
+    effective = addDays(new Date(item.openedDate), rule.opened_days);
+    applied = 'opened';
+  }
+  const remaining = daysBetween(today(), effective);
+  let status;
+  if (remaining < 0) status = 'past';
+  else if (remaining <= 1) status = 'critical';
+  else if (remaining <= 3) status = 'warning';
+  else status = 'stable';
+  return { effective, rule, applied, remaining, status };
+};
+
+/* ---------- SMART TEXT PARSER (deterministic, bilingual) ---------- */
+const QUANTITY_PATTERNS = [
+  { re: /(\d+)\s*(kg|kilogram)/i, grams: 1000 },
+  { re: /(\d+\.?\d*)\s*(g|gram)/i, grams: 1 },
+  { re: /(\d+)\s*(liter|l)\b/i, ml: 1000 },
+  { re: /(\d+)\s*(ml|milliliter)/i, ml: 1 },
+  { re: /(\d+)\s*(bungkus|pack|packs|pcs|pieces|butir|buah)/i, unit: 1 },
+  { re: /(\d+\.?\d*)/i, unit: 1 },
+];
+
+const parseSmartText = (text) => {
+  if (!text || !text.trim()) return [];
+  const lower = text.toLowerCase();
+  // Split by common separators
+  const segments = text.split(/,| dan | and | sama | lalu | then |;|\n/).map(s => s.trim()).filter(Boolean);
+  const results = [];
+  const aliasMap = {};
+  INGREDIENT_CATALOG.forEach(i => {
+    aliasMap[i.name.toLowerCase()] = i;
+    aliasMap[i.alias.toLowerCase()] = i;
+    aliasMap[i.id] = i;
+  });
+  // Additional common aliases
+  const extraAliases = {
+    'telur': 'eggs', 'susu': 'milk', 'ayam': 'chicken', 'tahu': 'tofu',
+    'tempe': 'tempeh', 'nasi': 'rice', 'bawang': 'onion', 'tomat': 'tomato',
+    'wortel': 'carrot', 'kubis': 'cabbage', 'bayam': 'spinach', 'daun bawang': 'scallion',
+    'cabai': 'chili', 'jahe': 'ginger', 'kentang': 'potato', 'ubi': 'sweet_potato',
+    'jeruk': 'orange', 'apel': 'apple', 'pisang': 'banana', 'roti': 'bread',
+    'mentega': 'butter', 'keju': 'cheese', 'daging': 'beef', 'ikan': 'fish',
+    'udang': 'shrimp', 'mie': 'noodles', 'jamur': 'mushroom', 'jagung': 'corn',
+    'egg': 'eggs', 'eggs': 'eggs', 'milk': 'milk', 'chicken': 'chicken',
+    'tofu': 'tofu', 'tempeh': 'tempeh', 'rice': 'rice', 'onion': 'onion',
+    'tomato': 'tomato', 'carrot': 'carrot', 'cabbage': 'cabbage', 'spinach': 'spinach',
+    'garlic': 'garlic', 'ginger': 'ginger', 'potato': 'potato', 'bread': 'bread',
+    'butter': 'butter', 'cheese': 'cheese', 'yogurt': 'yogurt', 'beef': 'beef',
+    'fish': 'fish', 'shrimp': 'shrimp', 'noodles': 'noodles', 'mushroom': 'mushroom',
+    'corn': 'corn',
+  };
+  Object.entries(extraAliases).forEach(([k, v]) => { if (!aliasMap[k]) aliasMap[k] = INGREDIENT_CATALOG.find(i => i.id === v); });
+
+  segments.forEach(seg => {
+    const s = seg.toLowerCase();
+    // Find ingredient
+    let found = null;
+    // Sort by length desc to match "daun bawang" before "daun"
+    const keys = Object.keys(aliasMap).sort((a,b) => b.length - a.length);
+    for (const k of keys) {
+      if (s.includes(k)) { found = aliasMap[k]; break; }
+    }
+    if (!found) return;
+    // Find quantity
+    let qty = '1';
+    let unit = 'unit';
+    for (const p of QUANTITY_PATTERNS) {
+      const m = seg.match(p.re);
+      if (m) {
+        if (p.grams) { qty = m[1]; unit = 'g'; }
+        else if (p.ml) { qty = m[1]; unit = 'ml'; }
+        else if (p.unit) { qty = m[1]; unit = 'unit'; }
+        break;
+      }
+    }
+    // Detect opened state
+    const opened = /dibuka|opened|sudah dibuka|already opened/i.test(seg);
+    const openedDate = opened ? today().toISOString().slice(0,10) : null;
+    // Default expiry: original shelf life from today
+    const rule = SHELF_LIFE_RULES[found.id];
+    let expiryDate = addDays(today(), rule ? rule.unopened_days : 7).toISOString().slice(0,10);
+    results.push({
+      ingredientId: found.id,
+      name: found.name,
+      alias: found.alias,
+      quantityLabel: `${qty} ${unit}`,
+      category: found.category,
+      storage: found.storage,
+      expiryDate,
+      opened,
+      openedDate,
+    });
+  });
+  return results;
+};
+
+/* ---------- RECIPE MATCHER ---------- */
+const matchRecipes = (pantry) => {
+  const available = new Set(pantry
+    .filter(p => {
+      const { status } = computeEffectiveExpiry(p);
+      return status !== 'past' && status !== 'unknown';
+    })
+    .map(p => p.ingredientId));
+  const urgent = new Set(pantry
+    .filter(p => {
+      const { status } = computeEffectiveExpiry(p);
+      return status === 'critical' || status === 'warning';
+    })
+    .map(p => p.ingredientId));
+
+  return RECIPES.map(r => {
+    const matched = r.ingredients.filter(i => available.has(i));
+    const missing = r.ingredients.filter(i => !available.has(i));
+    const urgentRescued = r.ingredients.filter(i => urgent.has(i));
+    const coverage = r.ingredients.length ? matched.length / r.ingredients.length : 0;
+    // Score: coverage + bonus for urgent rescue
+    const score = coverage * 100 + urgentRescued.length * 15 - missing.length * 5;
+    return { ...r, matched, missing, urgentRescued, coverage, score };
+  })
+  .filter(r => r.coverage >= 0.4)
+  .sort((a,b) => b.score - a.score);
+};
+
+/* ---------- STORAGE ADAPTER ---------- */
+const STORAGE_KEY = 'pantry-triage-v1';
+const loadPantry = () => {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (raw) return JSON.parse(raw);
+  } catch (e) {}
+  return null;
+};
+const savePantry = (items) => {
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(items)); } catch(e) {}
+};
+
+/* ---------- DEMO FRIDGE ---------- */
+const buildDemoFridge = () => {
+  const t = today();
+  return [
+    { id: uid(), ingredientId: 'eggs', quantityLabel: '6 unit', category: 'Protein', storage: 'fridge', expiryDate: addDays(t, 12).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'milk', quantityLabel: '1 L', category: 'Dairy', storage: 'fridge', expiryDate: addDays(t, 5).toISOString().slice(0,10), opened: true, openedDate: addDays(t, -2).toISOString().slice(0,10), createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'chicken', quantityLabel: '500 g', category: 'Protein', storage: 'fridge', expiryDate: addDays(t, 1).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'tofu', quantityLabel: '1 bungkus', category: 'Protein', storage: 'fridge', expiryDate: addDays(t, 4).toISOString().slice(0,10), opened: true, openedDate: addDays(t, -1).toISOString().slice(0,10), createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'rice', quantityLabel: '2 cups cooked', category: 'Grain', storage: 'fridge', expiryDate: addDays(t, 2).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'carrot', quantityLabel: '4 unit', category: 'Vegetable', storage: 'fridge', expiryDate: addDays(t, 10).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'cabbage', quantityLabel: '½ head', category: 'Vegetable', storage: 'fridge', expiryDate: addDays(t, 6).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'scallion', quantityLabel: '1 ikat', category: 'Vegetable', storage: 'fridge', expiryDate: addDays(t, 3).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'garlic', quantityLabel: '1 bulb', category: 'Vegetable', storage: 'pantry', expiryDate: addDays(t, 40).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'tomato', quantityLabel: '3 unit', category: 'Vegetable', storage: 'fridge', expiryDate: addDays(t, 2).toISOString().slice(0,10), opened: false, openedDate: null, createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'bread', quantityLabel: '1 loaf', category: 'Grain', storage: 'pantry', expiryDate: addDays(t, 3).toISOString().slice(0,10), opened: true, openedDate: addDays(t, -2).toISOString().slice(0,10), createdAt: t.toISOString() },
+    { id: uid(), ingredientId: 'cheese', quantityLabel: '200 g', category: 'Dairy', storage: 'fridge', expiryDate: addDays(t, 14).toISOString().slice(0,10), opened: true, openedDate: addDays(t, -3).toISOString().slice(0,10), createdAt: t.toISOString() },
+  ];
+};
+
+/* ---------- APP CONTEXT ---------- */
+const AppContext = createContext(null);
+const useApp = () => useContext(AppContext);
+
+/* ---------- AI PROVIDER ---------- */
+// Three modes: 'connected' (real API), 'offline' (deterministic), 'preview' (illustrative)
+// Default: offline. Connected requires user-supplied endpoint (not embedded).
+const AI_MODE = 'offline';
+
+const pipOfflineReply = (prompt, pantry) => {
+  const p = prompt.toLowerCase();
+  const urgent = pantry.filter(it => {
+    const { status } = computeEffectiveExpiry(it);
+    return status === 'critical' || status === 'warning';
+  });
+  const cat = INGREDIENT_CATALOG.find(i => i.id === (urgent[0]?.ingredientId));
+  if (/cook|masak|what can i cook|bantu saya masak/i.test(p)) {
+    const matches = matchRecipes(pantry).slice(0, 3);
+    if (matches.length === 0) return "Your pantry is a bit light for full matches right now. Try a Quick Add to unlock more rescue ideas.";
+    return `Based on what you have, I'd suggest: ${matches.map(m => m.name).join(', ')}. ${matches[0].name} rescues ${matches[0].urgentRescued.length} urgent ingredient${matches[0].urgentRescued.length !== 1 ? 's' : ''}.`;
+  }
+  if (/use first|priorit|gunakan duluan/i.test(p)) {
+    if (urgent.length === 0) return "Nothing urgent right now — your fridge is in good shape.";
+    return `Use these first: ${urgent.map(u => {
+      const c = INGREDIENT_CATALOG.find(i => i.id === u.ingredientId);
+      const { remaining } = computeEffectiveExpiry(u);
+      return `${c?.name} (${remaining}d)`;
+    }).join(', ')}.`;
+  }
+  if (/why|kenapa|expiry change|perubahan/i.test(p) && cat) {
+    const rule = SHELF_LIFE_RULES[cat.id];
+    if (!rule) return `I don't have a verified shelf-life rule for ${cat.name} yet. Please review manually.`;
+    return `When you opened ${cat.name}, the effective expiry shortened from the original date to ${rule.opened_days} days after opening, per verified storage guidance (${rule.note}). This is a deterministic rule, not a guess.`;
+  }
+  if (/substitute|ganti|replace/i.test(p)) {
+    return "Tell me which ingredient, and I'll list verified substitutions from the Data Library.";
+  }
+  if (/rescue|selamatkan/i.test(p)) {
+    if (urgent.length === 0) return "No ingredients need rescuing today. Nice work.";
+    return `You have ${urgent.length} ingredient${urgent.length !== 1 ? 's' : ''} to rescue. Check Recipe Rescue for ideas that use them.`;
+  }
+  return "I'm Pip, your kitchen companion. I can help you plan meals, explain expiry changes, and suggest substitutions — all grounded in verified data. Try asking: 'What can I cook today?' or 'Why did my milk expiry change?'";
+};
+
+/* ============================================================
+   UI PRIMITIVES
+   ============================================================ */
+
+const BrandMark = ({ size = 32 }) => (
+  <svg width={size} height={size} viewBox="0 0 40 40" fill="none">
+    <circle cx="20" cy="20" r="18" fill="#245C43"/>
+    <path d="M20 9 C14 14, 14 22, 20 28 C26 22, 26 14, 20 9 Z" fill="#D9ED92"/>
+    <path d="M20 12 L20 26" stroke="#173D2C" strokeWidth="1.2" strokeLinecap="round"/>
+    <path d="M16 18 Q20 16, 24 18" stroke="#173D2C" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+    <path d="M16 22 Q20 20, 24 22" stroke="#173D2C" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+  </svg>
+);
+
+const PipAvatar = ({ size = 36 }) => (
+  <div className="pip-avatar rounded-full flex items-center justify-center shadow-soft" style={{ width: size, height: size }}>
+    <svg width={size * 0.6} height={size * 0.6} viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="10" r="5" fill="#173D2C"/>
+      <circle cx="10" cy="9" r="1" fill="#D9ED92"/>
+      <circle cx="14" cy="9" r="1" fill="#D9ED92"/>
+      <path d="M9 12 Q12 14, 15 12" stroke="#D9ED92" strokeWidth="1.2" fill="none" strokeLinecap="round"/>
+      <path d="M12 15 L12 18" stroke="#173D2C" strokeWidth="1.5" strokeLinecap="round"/>
+      <path d="M9 18 L15 18" stroke="#173D2C" strokeWidth="1.5" strokeLinecap="round"/>
+    </svg>
+  </div>
+);
+
+const UrgencyBadge = ({ status, remaining }) => {
+  const map = {
+    critical: { label: remaining != null ? `${remaining}d left` : 'Critical', cls: 'urgency-critical', icon: 'AlertTriangle' },
+    warning:  { label: remaining != null ? `${remaining}d left` : 'Warning',  cls: 'urgency-warning',  icon: 'Clock' },
+    stable:   { label: remaining != null ? `${remaining}d left` : 'Stable',   cls: 'urgency-stable',   icon: 'Check' },
+    past:     { label: 'Past date', cls: 'urgency-past', icon: 'AlertOctagon' },
+    unknown:  { label: 'Review', cls: 'urgency-unknown', icon: 'HelpCircle' },
+  };
+  const m = map[status] || map.unknown;
+  return (
+    <span className={`chip border ${m.cls}`}>
+      <Icon name={m.icon} size={12} strokeWidth={2.2} />
+      {m.label}
+    </span>
+  );
+};
+
+const Button = ({ children, variant = 'primary', size = 'md', className = '', ...props }) => {
+  const variants = {
+    primary: 'bg-forest text-white hover:bg-forest-deep shadow-soft',
+    secondary: 'bg-white text-forest border border-line hover:bg-sage-light',
+    ghost: 'bg-transparent text-ink hover:bg-sage-light',
+    danger: 'bg-crit text-white hover:bg-red-700',
+    lime: 'bg-lime text-forest-deep hover:bg-lime-deep shadow-soft',
+  };
+  const sizes = {
+    sm: 'px-3 py-1.5 text-xs',
+    md: 'px-4 py-2 text-sm',
+    lg: 'px-5 py-2.5 text-sm',
+  };
+  return (
+    <button className={`btn-press focus-ring inline-flex items-center justify-center gap-2 rounded-xl font-semibold transition ${variants[variant]} ${sizes[size]} ${className}`} {...props}>
+      {children}
+    </button>
+  );
+};
+
+const Card = ({ children, className = '', onClick, hover = false }) => (
+  <div onClick={onClick} className={`bg-white border border-line rounded-2xl ${hover ? 'card-hover cursor-pointer' : ''} ${className}`}>
+    {children}
+  </div>
+);
+
+const Modal = ({ open, onClose, title, children, maxWidth = 'max-w-lg' }) => {
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex items-end md:items-center justify-center modal-backdrop animate-fade-in" onClick={onClose}>
+      <div className={`bg-white w-full ${maxWidth} rounded-t-3xl md:rounded-3xl shadow-lift max-h-[90vh] overflow-hidden flex flex-col animate-slide-up`} onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
+          <h3 className="font-display font-bold text-ink text-lg">{title}</h3>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-sage-light focus-ring">
+            <Icon name="X" size={18} />
+          </button>
+        </div>
+        <div className="overflow-y-auto scrollbar-thin flex-1">{children}</div>
+      </div>
+    </div>
+  );
+};
+
+const Drawer = ({ open, onClose, title, children }) => {
+  if (!open) return null;
+  return (
+    <div className="fixed inset-0 z-50 flex modal-backdrop animate-fade-in" onClick={onClose}>
+      <div className="ml-auto bg-white w-full max-w-md h-full shadow-lift flex flex-col animate-slide-up" style={{ animation: 'slideInRight 0.3s cubic-bezier(0.22,1,0.36,1)' }} onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between px-5 py-4 border-b border-line">
+          <h3 className="font-display font-bold text-ink text-lg">{title}</h3>
+          <button onClick={onClose} className="p-1.5 rounded-lg hover:bg-sage-light focus-ring">
+            <Icon name="X" size={18} />
+          </button>
+        </div>
+        <div className="overflow-y-auto scrollbar-thin flex-1">{children}</div>
+      </div>
+    </div>
+  );
+};
+
+// Add keyframe for drawer
+const drawerStyle = document.createElement('style');
+drawerStyle.textContent = `@keyframes slideInRight { from { transform: translateX(100%); } to { transform: translateX(0); } }`;
+document.head.appendChild(drawerStyle);
+
+const Field = ({ label, children, hint }) => (
+  <div className="space-y-1.5">
+    {label && <label className="text-xs font-semibold text-ink-soft uppercase tracking-wide">{label}</label>}
+    {children}
+    {hint && <p className="text-xs text-ink-mute">{hint}</p>}
+  </div>
+);
+
+const Input = React.forwardRef(({ className = '', ...props }, ref) => (
+  <input ref={ref} className={`focus-ring w-full px-3.5 py-2.5 bg-white border border-line rounded-xl text-sm text-ink placeholder:text-ink-mute transition ${className}`} {...props} />
+));
+
+const Select = ({ children, className = '', ...props }) => (
+  <select className={`focus-ring w-full px-3.5 py-2.5 bg-white border border-line rounded-xl text-sm text-ink transition appearance-none ${className}`} style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23647067' stroke-width='2.5'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E")`, backgroundRepeat: 'no-repeat', backgroundPosition: 'right 12px center' }} {...props}>
+    {children}
+  </select>
+);
+
+/* ============================================================
+   SCREEN 1 — SMART OVERVIEW
+   ============================================================ */
+const OverviewScreen = ({ onNavigate, onQuickAdd }) => {
+  const { pantry, lang } = useApp();
+  const stats = useMemo(() => {
+    const enriched = pantry.map(p => ({ ...p, meta: computeEffectiveExpiry(p) }));
+    const critical = enriched.filter(e => e.meta.status === 'critical').length;
+    const warning = enriched.filter(e => e.meta.status === 'warning').length;
+    const past = enriched.filter(e => e.meta.status === 'past').length;
+    const stable = enriched.filter(e => e.meta.status === 'stable').length;
+    const opened = enriched.filter(e => e.opened).length;
+    return { total: pantry.length, critical, warning, past, stable, opened };
+  }, [pantry]);
+
+  const topUrgent = useMemo(() => {
+    return pantry
+      .map(p => ({ ...p, meta: computeEffectiveExpiry(p) }))
+      .filter(p => p.meta.status === 'critical' || p.meta.status === 'warning')
+      .sort((a,b) => a.meta.remaining - b.meta.remaining)
+      .slice(0, 4);
+  }, [pantry]);
+
+  const recipes = useMemo(() => matchRecipes(pantry).slice(0, 3), [pantry]);
+
+  const insight = useMemo(() => {
+    if (stats.critical + stats.warning === 0) {
+      return { icon: 'Sparkles', text: 'Your fridge is in good shape. Nothing urgent today.' };
+    }
+    if (recipes[0]) {
+      return { icon: 'ChefHat', text: `You have ${stats.critical + stats.warning} ingredient${stats.critical + stats.warning !== 1 ? 's' : ''} approaching expiry. ${recipes[0].name} could help you use them.` };
+    }
+    return { icon: 'AlertCircle', text: `${stats.critical + stats.warning} ingredient${stats.critical + stats.warning !== 1 ? 's' : ''} need attention soon.` };
+  }, [stats, recipes]);
+
+  const hour = new Date().getHours();
+  const greeting = hour < 12 ? 'Good morning' : hour < 18 ? 'Good afternoon' : 'Good evening';
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      {/* Hero */}
+      <div className="relative overflow-hidden rounded-3xl gradient-forest text-white p-6 md:p-8">
+        <div className="absolute -right-10 -top-10 w-64 h-64 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #D9ED92 0%, transparent 70%)' }} />
+        <div className="absolute -right-20 bottom-0 w-40 h-40 rounded-full opacity-10" style={{ background: 'radial-gradient(circle, #D9ED92 0%, transparent 70%)' }} />
+        <div className="relative flex items-start justify-between gap-4">
+          <div className="flex-1">
+            <div className="flex items-center gap-2 text-lime text-xs font-semibold uppercase tracking-wider mb-3">
+              <BrandMark size={22} />
+              <span>Pantry Triage</span>
+            </div>
+            <h1 className="font-display text-2xl md:text-4xl font-extrabold leading-tight mb-2">
+              {greeting}.<br/>
+              <span className="text-lime">Let's rescue something delicious.</span>
+            </h1>
+            <p className="text-sage text-sm md:text-base max-w-md">
+              Your fridge has a plan. {stats.total} item{stats.total !== 1 ? 's' : ''} tracked, {stats.critical + stats.warning} need attention.
+            </p>
+            <div className="flex flex-wrap gap-2 mt-5">
+              <Button variant="lime" onClick={onQuickAdd}>
+                <Icon name="Plus" size={16} /> Quick Add
+              </Button>
+              <Button variant="secondary" className="!bg-white/10 !text-white !border-white/20 hover:!bg-white/20" onClick={() => onNavigate('recipes')}>
+                <Icon name="ChefHat" size={16} /> Recipe Rescue
+              </Button>
+            </div>
+          </div>
+          <div className="hidden md:block">
+            <div className="w-28 h-28 rounded-2xl bg-white/10 backdrop-blur flex items-center justify-center text-6xl">
+              🥗
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Bento grid */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-3 md:gap-4">
+        <StatCard label="Total" value={stats.total} icon="Package" tone="ink" />
+        <StatCard label="Urgent" value={stats.critical + stats.warning} icon="AlertTriangle" tone="warn" highlight={stats.critical + stats.warning > 0} />
+        <StatCard label="Critical" value={stats.critical} icon="Flame" tone="crit" highlight={stats.critical > 0} />
+        <StatCard label="Opened" value={stats.opened} icon="Unlock" tone="ok" />
+      </div>
+
+      {/* Main bento */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 md:gap-5">
+        {/* AI Insight */}
+        <Card className="md:col-span-2 p-5 md:p-6">
+          <div className="flex items-start gap-4">
+            <div className="shrink-0">
+              <PipAvatar size={48} />
+            </div>
+            <div className="flex-1 min-w-0">
+              <div className="flex items-center gap-2 mb-1">
+                <span className="font-display font-bold text-ink">Pip</span>
+                <span className="chip bg-sage text-forest-deep text-[10px]">
+                  <span className="w-1.5 h-1.5 rounded-full bg-forest dot-pulse" />
+                  Offline mode
+                </span>
+              </div>
+              <p className="text-sm text-ink leading-relaxed">{insight.text}</p>
+              <div className="flex flex-wrap gap-2 mt-4">
+                <Button size="sm" variant="secondary" onClick={() => onNavigate('pip')}>
+                  <Icon name="MessageCircle" size={14} /> Ask Pip
+                </Button>
+                <Button size="sm" variant="ghost" onClick={() => onNavigate('recipes')}>
+                  <Icon name="ArrowRight" size={14} /> See recipes
+                </Button>
+              </div>
+            </div>
+          </div>
+        </Card>
+
+        {/* Rescue Priority */}
+        <Card className="p-5 md:p-6">
+          <div className="flex items-center justify-between mb-4">
+            <h3 className="font-display font-bold text-ink">Rescue Priority</h3>
+            <Icon name="Flame" size={18} className="text-warn" />
+          </div>
+          {topUrgent.length === 0 ? (
+            <div className="text-center py-6">
+              <div className="text-4xl mb-2">✨</div>
+              <p className="text-sm text-ink-soft">Nothing urgent. Nice work.</p>
+            </div>
+          ) : (
+            <ul className="space-y-2.5">
+              {topUrgent.map(item => {
+                const cat = INGREDIENT_CATALOG.find(i => i.id === item.ingredientId);
+                return (
+                  <li key={item.id} className="flex items-center gap-3 p-2 rounded-xl hover:bg-sage-light transition">
+                    <div className="w-9 h-9 rounded-lg bg-sage-light flex items-center justify-center text-lg">{cat?.emoji}</div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-ink truncate">{cat?.name}</p>
+                      <p className="text-xs text-ink-soft">{formatDateShort(item.meta.effective)}</p>
+                    </div>
+                    <UrgencyBadge status={item.meta.status} remaining={item.meta.remaining} />
+                  </li>
+                );
+              })}
+            </ul>
+          )}
+        </Card>
+      </div>
+
+      {/* Opened-State Cliff alerts */}
+      {stats.opened > 0 && (
+        <Card className="p-5 md:p-6 border-l-4 !border-l-lime-deep">
+          <div className="flex items-center gap-2 mb-3">
+            <Icon name="Clock" size={18} className="text-forest" />
+            <h3 className="font-display font-bold text-ink">Opened-State Cliff</h3>
+            <span className="chip bg-lime text-forest-deep text-[10px]">{stats.opened} opened</span>
+          </div>
+          <p className="text-sm text-ink-soft mb-4">
+            Once opened, these ingredients follow a shorter shelf-life window. Good food deserves a second chance — but time is shorter now.
+          </p>
+          <div className="flex flex-wrap gap-2">
+            {pantry.filter(p => p.opened).slice(0, 5).map(item => {
+              const cat = INGREDIENT_CATALOG.find(i => i.id === item.ingredientId);
+              const meta = computeEffectiveExpiry(item);
+              return (
+                <button key={item.id} onClick={() => onNavigate('pantry')} className="chip bg-sage-light text-forest-deep hover:bg-sage transition">
+                  <span>{cat?.emoji}</span>
+                  <span className="font-medium">{cat?.name}</span>
+                  <span className="text-ink-soft">· {meta.remaining}d</span>
+                </button>
+              );
+            })}
+          </div>
+        </Card>
+      )}
+
+      {/* Recommended Recipes */}
+      <div>
+        <div className="flex items-center justify-between mb-3 px-1">
+          <h3 className="font-display font-bold text-ink text-lg">Recommended for you</h3>
+          <button onClick={() => onNavigate('recipes')} className="text-sm font-semibold text-forest hover:underline inline-flex items-center gap-1">
+            View all <Icon name="ArrowRight" size={14} />
+          </button>
+        </div>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {recipes.length === 0 ? (
+            <Card className="md:col-span-3 p-8 text-center">
+              <div className="text-5xl mb-3">🍳</div>
+              <p className="font-display font-bold text-ink mb-1">Add ingredients to unlock recipes</p>
+              <p className="text-sm text-ink-soft mb-4">Quick Add a few items and we'll match recipes automatically.</p>
+              <Button onClick={onQuickAdd}><Icon name="Plus" size={14} /> Quick Add</Button>
+            </Card>
+          ) : recipes.map(r => (
+            <RecipeCardCompact key={r.id} recipe={r} onClick={() => onNavigate('recipes')} />
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+const StatCard = ({ label, value, icon, tone, highlight }) => {
+  const tones = {
+    ink: 'bg-white text-ink',
+    warn: 'bg-warn/10 text-warn',
+    crit: 'bg-crit/10 text-crit',
+    ok: 'bg-ok/10 text-ok',
+  };
+  return (
+    <Card className={`p-4 ${highlight ? 'ring-2 ring-offset-2 ring-offset-cream' : ''}`} >
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-xs font-semibold text-ink-soft uppercase tracking-wide">{label}</span>
+        <div className={`w-8 h-8 rounded-lg flex items-center justify-center ${tones[tone]}`}>
+          <Icon name={icon} size={16} />
+        </div>
+      </div>
+      <div className="font-display text-3xl font-extrabold text-ink">{value}</div>
+    </Card>
+  );
+};
+
+const RecipeCardCompact = ({ recipe, onClick }) => (
+  <Card hover onClick={onClick} className="overflow-hidden">
+    <div className="aspect-[16/10] relative overflow-hidden recipe-img">
+      <img src={recipe.image} alt={recipe.name} loading="lazy"
+        className="w-full h-full object-cover"
+        onError={(e) => { e.target.style.display = 'none'; }} />
+      <div className="absolute top-2 right-2 chip bg-white/95 backdrop-blur text-forest-deep text-[10px]">
+        <Icon name="Clock" size={10} /> {recipe.duration}m
+      </div>
+      <div className="absolute bottom-2 left-2 chip bg-forest text-white text-[10px]">
+        {Math.round(recipe.coverage * 100)}% match
+      </div>
+    </div>
+    <div className="p-4">
+      <h4 className="font-display font-bold text-ink">{recipe.name}</h4>
+      <p className="text-xs text-ink-soft mb-2">{recipe.subtitle}</p>
+      <div className="flex items-center gap-2 flex-wrap">
+        {recipe.urgentRescued.length > 0 && (
+          <span className="chip bg-warn/15 text-warn text-[10px]">
+            <Icon name="Flame" size={10} /> Rescues {recipe.urgentRescued.length}
+          </span>
+        )}
+        {recipe.missing.length > 0 && (
+          <span className="text-[11px] text-ink-mute">+{recipe.missing.length} more needed</span>
+        )}
+      </div>
+    </div>
+  </Card>
+);
+
+/* ============================================================
+   SCREEN 2 — MY PANTRY
+   ============================================================ */
+const PantryScreen = ({ onOpenItem, onQuickAdd }) => {
+  const { pantry, setPantry } = useApp();
+  const [view, setView] = useState('grid');
+  const [search, setSearch] = useState('');
+  const [catFilter, setCatFilter] = useState('all');
+  const [storageFilter, setStorageFilter] = useState('all');
+  const [urgencyFilter, setUrgencyFilter] = useState('all');
+  const [sortBy, setSortBy] = useState('urgency');
+  const [selected, setSelected] = useState(new Set());
+
+  const enriched = useMemo(() => {
+    return pantry.map(p => ({ ...p, meta: computeEffectiveExpiry(p), cat: INGREDIENT_CATALOG.find(i => i.id === p.ingredientId) }));
+  }, [pantry]);
+
+  const filtered = useMemo(() => {
+    let items = enriched;
+    if (search) {
+      const q = search.toLowerCase();
+      items = items.filter(i => i.cat?.name.toLowerCase().includes(q) || i.cat?.alias.toLowerCase().includes(q));
+    }
+    if (catFilter !== 'all') items = items.filter(i => i.cat?.category === catFilter);
+    if (storageFilter !== 'all') items = items.filter(i => i.storage === storageFilter);
+    if (urgencyFilter !== 'all') items = items.filter(i => i.meta.status === urgencyFilter);
+    if (sortBy === 'urgency') items.sort((a,b) => a.meta.remaining - b.meta.remaining);
+    else if (sortBy === 'name') items.sort((a,b) => (a.cat?.name || '').localeCompare(b.cat?.name || ''));
+    else if (sortBy === 'expiry') items.sort((a,b) => new Date(a.meta.effective) - new Date(b.meta.effective));
+    else if (sortBy === 'category') items.sort((a,b) => (a.cat?.category || '').localeCompare(b.cat?.category || ''));
+    return items;
+  }, [enriched, search, catFilter, storageFilter, urgencyFilter, sortBy]);
+
+  const categories = useMemo(() => [...new Set(INGREDIENT_CATALOG.map(i => i.category))], []);
+
+  const toggleSelect = (id) => {
+    const next = new Set(selected);
+    if (next.has(id)) next.delete(id); else next.add(id);
+    setSelected(next);
+  };
+
+  const bulkDelete = () => {
+    if (selected.size === 0) return;
+    if (!confirm(`Delete ${selected.size} item${selected.size !== 1 ? 's' : ''}?`)) return;
+    setPantry(pantry.filter(p => !selected.has(p.id)));
+    setSelected(new Set());
+  };
+
+  return (
+    <div className="space-y-5 animate-fade-in">
+      <div className="flex items-center justify-between flex-wrap gap-3">
+        <div>
+          <h1 className="font-display text-2xl md:text-3xl font-extrabold text-ink">My Pantry</h1>
+          <p className="text-sm text-ink-soft mt-1">{filtered.length} of {pantry.length} items</p>
+        </div>
+        <div className="flex items-center gap-2">
+          {selected.size > 0 && (
+            <Button variant="danger" size="sm" onClick={bulkDelete}>
+              <Icon name="Trash2" size={14} /> Delete {selected.size}
+            </Button>
+          )}
+          <Button onClick={onQuickAdd}>
+            <Icon name="Plus" size={14} /> Add item
+          </Button>
+        </div>
+      </div>
+
+      {/* Filters */}
+      <Card className="p-4">
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-3">
+          <div className="md:col-span-2 relative">
+            <Icon name="Search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-mute" />
+            <Input placeholder="Search ingredients..." value={search} onChange={e => setSearch(e.target.value)} className="!pl-9" />
+          </div>
+          <Select value={catFilter} onChange={e => setCatFilter(e.target.value)}>
+            <option value="all">All categories</option>
+            {categories.map(c => <option key={c} value={c}>{c}</option>)}
+          </Select>
+          <Select value={storageFilter} onChange={e => setStorageFilter(e.target.value)}>
+            <option value="all">All storage</option>
+            <option value="fridge">Fridge</option>
+            <option value="pantry">Pantry</option>
+            <option value="freezer">Freezer</option>
+          </Select>
+          <Select value={sortBy} onChange={e => setSortBy(e.target.value)}>
+            <option value="urgency">Sort: Urgency</option>
+            <option value="expiry">Sort: Expiry date</option>
+            <option value="name">Sort: Name</option>
+            <option value="category">Sort: Category</option>
+          </Select>
+        </div>
+        <div className="flex items-center gap-2 mt-3 flex-wrap">
+          <span className="text-xs font-semibold text-ink-soft uppercase tracking-wide mr-1">Urgency:</span>
+          {[
+            { k: 'all', l: 'All' },
+            { k: 'critical', l: 'Critical' },
+            { k: 'warning', l: 'Warning' },
+            { k: 'stable', l: 'Stable' },
+            { k: 'past', l: 'Past' },
+          ].map(f => (
+            <button key={f.k} onClick={() => setUrgencyFilter(f.k)}
+              className={`chip border transition ${urgencyFilter === f.k ? 'bg-forest text-white border-forest' : 'bg-white text-ink-soft border-line hover:bg-sage-light'}`}>
+              {f.l}
+            </button>
+          ))}
+          <div className="ml-auto flex items-center gap-1 bg-sage-light rounded-xl p-1">
+            <button onClick={() => setView('grid')} className={`p-1.5 rounded-lg transition ${view === 'grid' ? 'bg-white shadow-soft text-forest' : 'text-ink-soft'}`}>
+              <Icon name="Grid3x3" size={16} />
+            </button>
+            <button onClick={() => setView('list')} className={`p-1.5 rounded-lg transition ${view === 'list' ? 'bg-white shadow-soft text-forest' : 'text-ink-soft'}`}>
+              <Icon name="List" size={16} />
+            </button>
+          </div>
+        </div>
+      </Card>
+
+      {/* Items */}
+      {filtered.length === 0 ? (
+        <Card className="p-10 text-center">
+          <div className="text-5xl mb-3">🧺</div>
+          <p className="font-display font-bold text-ink mb-1">
+            {pantry.length === 0 ? 'Your pantry is empty' : 'No items match your filters'}
+          </p>
+          <p className="text-sm text-ink-soft mb-4">
+            {pantry.length === 0 ? 'Add your first ingredient to get started.' : 'Try adjusting your filters.'}
+          </p>
+          {pantry.length === 0 && <Button onClick={onQuickAdd}><Icon name="Plus" size={14} /> Quick Add</Button>}
+        </Card>
+      ) : view === 'grid' ? (
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-3">
+          {filtered.map(item => (
+            <PantryCard key={item.id} item={item} selected={selected.has(item.id)} onToggleSelect={() => toggleSelect(item.id)} onOpen={() => onOpenItem(item)} />
+          ))}
+        </div>
+      ) : (
+        <Card className="divide-y divide-line overflow-hidden">
+          {filtered.map(item => (
+            <PantryListItem key={item.id} item={item} selected={selected.has(item.id)} onToggleSelect={() => toggleSelect(item.id)} onOpen={() => onOpenItem(item)} />
+          ))}
+        </Card>
+      )}
+    </div>
+  );
+};
+
+const PantryCard = ({ item, selected, onToggleSelect, onOpen }) => {
+  const { meta, cat } = item;
+  const rule = meta.rule;
+  const openedDelta = item.opened && rule?.opened_days != null
+    ? daysBetween(new Date(item.expiryDate), meta.effective)
+    : 0;
+  return (
+    <Card hover className="p-4 relative">
+      <button onClick={(e) => { e.stopPropagation(); onToggleSelect(); }}
+        className={`absolute top-3 left-3 w-5 h-5 rounded-md border-2 transition flex items-center justify-center ${selected ? 'bg-forest border-forest' : 'border-line bg-white'}`}>
+        {selected && <Icon name="Check" size={12} className="text-white" strokeWidth={3} />}
+      </button>
+      <div onClick={onOpen} className="cursor-pointer">
+        <div className="flex items-start gap-3 mt-1">
+          <div className="w-12 h-12 rounded-xl bg-sage-light flex items-center justify-center text-2xl shrink-0">{cat?.emoji}</div>
+          <div className="flex-1 min-w-0">
+            <div className="flex items-center gap-1.5 flex-wrap">
+              <h4 className="font-display font-bold text-ink truncate">{cat?.name}</h4>
+              {item.opened && <span className="chip bg-lime/60 text-forest-deep text-[10px] !py-0.5 !px-1.5"><Icon name="Unlock" size={9} /> Opened</span>}
+            </div>
+            {cat?.alias && <p className="text-xs text-ink-mute">{cat.alias}</p>}
+            <p className="text-xs text-ink-soft mt-0.5">{item.quantityLabel}</p>
+          </div>
+        </div>
+        <div className="mt-3 flex items-center justify-between">
+          <div className="text-xs">
+            <p className="text-ink-mute">Expires</p>
+            <p className="font-semibold text-ink">{formatDateShort(meta.effective)}</p>
+          </div>
+          <UrgencyBadge status={meta.status} remaining={meta.remaining} />
+        </div>
+        {item.opened && openedDelta < 0 && (
+          <div className="mt-3 pt-3 border-t border-line flex items-center gap-1.5 text-[11px] text-warn">
+            <Icon name="TrendingDown" size={12} />
+            <span>Shortened by {Math.abs(openedDelta)}d after opening</span>
+          </div>
+        )}
+      </div>
+    </Card>
+  );
+};
+
+const PantryListItem = ({ item, selected, onToggleSelect, onOpen }) => {
+  const { meta, cat } = item;
+  return (
+    <div onClick={onOpen} className="flex items-center gap-3 p-3 hover:bg-sage-light cursor-pointer transition">
+      <button onClick={(e) => { e.stopPropagation(); onToggleSelect(); }}
+        className={`w-5 h-5 rounded-md border-2 transition flex items-center justify-center shrink-0 ${selected ? 'bg-forest border-forest' : 'border-line bg-white'}`}>
+        {selected && <Icon name="Check" size={12} className="text-white" strokeWidth={3} />}
+      </button>
+      <div className="w-10 h-10 rounded-lg bg-sage-light flex items-center justify-center text-xl shrink-0">{cat?.emoji}</div>
+      <div className="flex-1 min-w-0">
+        <div className="flex items-center gap-1.5">
+          <p className="font-semibold text-ink text-sm truncate">{cat?.name}</p>
+          {item.opened && <span className="text-[10px] text-forest-deep bg-lime/60 px-1.5 py-0.5 rounded">Opened</span>}
+        </div>
+        <p className="text-xs text-ink-soft">{item.quantityLabel} · {cat?.category} · {item.storage}</p>
+      </div>
+      <div className="text-right shrink-0">
+        <p className="text-xs font-semibold text-ink">{formatDateShort(meta.effective)}</p>
+        <div className="mt-1"><UrgencyBadge status={meta.status} remaining={meta.remaining} /></div>
+      </div>
+      <Icon name="ChevronRight" size={16} className="text-ink-mute shrink-0" />
+    </div>
+  );
+};
+
+/* ============================================================
+   SCREEN 3 — QUICK ADD (4 modes)
+   ============================================================ */
+const QuickAddScreen = ({ onClose }) => {
+  const [mode, setMode] = useState('manual');
+  return (
+    <div className="space-y-5 animate-fade-in">
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="font-display text-2xl md:text-3xl font-extrabold text-ink">Quick Add</h1>
+          <p className="text-sm text-ink-soft mt-1">The fastest way to track your ingredients.</p>
+        </div>
+      </div>
+
+      <div className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        {[
+          { k: 'manual', l: 'Manual', icon: 'Edit3' },
+          { k: 'smart', l: 'Smart Text', icon: 'Sparkles' },
+          { k: 'csv', l: 'CSV Import', icon: 'FileSpreadsheet' },
+          { k: 'scan', l: 'Scan / Voice', icon: 'Camera' },
+        ].map(t => (
+          <button key={t.k} onClick={() => setMode(t.k)}
+            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2.5 rounded-xl font-semibold text-sm transition ${mode === t.k ? 'bg-forest text-white shadow-soft' : 'bg-white text-ink-soft border border-line hover:bg-sage-light'}`}>
+            <Icon name={t.icon} size={15} /> {t.l}
+          </button>
+        ))}
+      </div>
+
+      {mode === 'manual' && <ManualAddForm onClose={onClose} />}
+      {mode === 'smart' && <SmartTextIntake onClose={onClose} />}
+      {mode === 'csv' && <CsvImport onClose={onClose} />}
+      {mode === 'scan' && <ScanVoicePlaceholder />}
+    </div>
+  );
+};
+
+const ManualAddForm = ({ onClose, editItem, onSaved }) => {
+  const { pantry, setPantry } = useApp();
+  const [ingredientId, setIngredientId] = useState(editItem?.ingredientId || '');
+  const [customName, setCustomName] = useState('');
+  const [quantityLabel, setQuantityLabel] = useState(editItem?.quantityLabel || '');
+  const [category, setCategory] = useState(editItem?.category || 'Vegetable');
+  const [storage, setStorage] = useState(editItem?.storage || 'fridge');
+  const [expiryDate, setExpiryDate] = useState(editItem?.expiryDate || addDays(today(), 7).toISOString().slice(0,10));
+  const [opened, setOpened] = useState(editItem?.opened || false);
+  const [openedDate, setOpenedDate] = useState(editItem?.openedDate || today().toISOString().slice(0,10));
+  const [query, setQuery] = useState('');
+  const [showDropdown, setShowDropdown] = useState(false);
+
+  const matches = useMemo(() => {
+    if (!query) return INGREDIENT_CATALOG.slice(0, 8);
+    const q = query.toLowerCase();
+    return INGREDIENT_CATALOG.filter(i =>
+      i.name.toLowerCase().includes(q) || i.alias.toLowerCase().includes(q)
+    ).slice(0, 8);
+  }, [query]);
+
+  const selectIngredient = (ing) => {
+    setIngredientId(ing.id);
+    setQuery(`${ing.name} (${ing.alias})`);
+    setCategory(ing.category);
+    setStorage(ing.storage);
+    const rule = SHELF_LIFE_RULES[ing.id];
+    if (rule) setExpiryDate(addDays(today(), rule.unopened_days).toISOString().slice(0,10));
+    setShowDropdown(false);
+  };
+
+  const save = () => {
+    const finalId = ingredientId || ('custom_' + (customName || query).toLowerCase().replace(/\s+/g,'_'));
+    if (!finalId && !customName) { alert('Please choose or name an ingredient.'); return; }
+    if (!quantityLabel.trim()) { alert('Please enter a quantity.'); return; }
+
+    const item = {
+      id: editItem?.id || uid(),
+      ingredientId: finalId,
+      quantityLabel: quantityLabel.trim(),
+      category,
+      storage,
+      expiryDate,
+      opened,
+      openedDate: opened ? openedDate : null,
+      createdAt: editItem?.createdAt || new Date().toISOString(),
+      customName: ingredientId ? null : customName,
+    };
+
+    if (editItem) {
+      setPantry(pantry.map(p => p.id === editItem.id ? item : p));
+    } else {
+      setPantry([...pantry, item]);
+    }
+    if (onSaved) onSaved(item);
+    if (onClose) onClose();
+  };
+
+  return (
+    <Card className="p-5 md:p-6 space-y-4">
+      <Field label="Ingredient">
+        <div className="relative">
+          <Icon name="Search" size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-ink-mute" />
+          <Input
+            placeholder="Type to search (e.g. telur, milk, tahu)..."
+            value={query}
+            onChange={e => { setQuery(e.target.value); setShowDropdown(true); setIngredientId(''); }}
+            onFocus={() => setShowDropdown(true)}
+            className="!pl-9"
+          />
+          {showDropdown && matches.length > 0 && (
+            <div className="absolute z-20 top-full mt-1 w-full bg-white border border-line rounded-xl shadow-lift max-h-64 overflow-y-auto scrollbar-thin">
+              {matches.map(m => (
+                <button key={m.id} onClick={() => selectIngredient(m)}
+                  className="w-full text-left px-3 py-2.5 hover:bg-sage-light flex items-center gap-3 transition">
+                  <span className="text-xl">{m.emoji}</span>
+                  <div className="flex-1">
+                    <p className="text-sm font-semibold text-ink">{m.name}</p>
+                    <p className="text-xs text-ink-mute">{m.alias} · {m.category}</p>
+                  </div>
+                </button>
+              ))}
+            </div>
+          )}
+        </div>
+        {!ingredientId && (
+          <Input placeholder="Or type a custom ingredient name..." value={customName} onChange={e => setCustomName(e.target.value)} className="mt-2" />
+        )}
+      </Field>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <Field label="Quantity label">
+          <Input placeholder="e.g. 500 g, 2 unit, 1 L" value={quantityLabel} onChange={e => setQuantityLabel(e.target.value)} />
+        </Field>
+        <Field label="Category">
+          <Select value={category} onChange={e => setCategory(e.target.value)}>
+            {['Protein','Dairy','Vegetable','Fruit','Grain','Spice','Other'].map(c => <option key={c}>{c}</option>)}
+          </Select>
+        </Field>
+        <Field label="Storage">
+          <Select value={storage} onChange={e => setStorage(e.target.value)}>
+            <option value="fridge">Fridge</option>
+            <option value="pantry">Pantry</option>
+            <option value="freezer">Freezer</option>
+          </Select>
+        </Field>
+        <Field label="Expiry date">
+          <Input type="date" value={expiryDate} onChange={e => setExpiryDate(e.target.value)} />
+        </Field>
+      </div>
+
+      <div className="p-4 rounded-xl bg-sage-light border border-line">
+        <label className="flex items-center gap-3 cursor-pointer">
+          <input type="checkbox" checked={opened} onChange={e => setOpened(e.target.checked)}
+            className="w-5 h-5 rounded accent-forest" />
+          <div className="flex-1">
+            <p className="font-semibold text-ink text-sm">Already opened</p>
+            <p className="text-xs text-ink-soft">Triggers the Opened-State Cliff calculation.</p>
+          </div>
+        </label>
+        {opened && (
+          <div className="mt-3">
+            <label className="text-xs font-semibold text-ink-soft uppercase tracking-wide">Opened date</label>
+            <Input type="date" value={openedDate} onChange={e => setOpenedDate(e.target.value)} className="mt-1.5" />
+          </div>
+        )}
+      </div>
+
+      <div className="flex gap-2 justify-end pt-2">
+        {onClose && <Button variant="ghost" onClick={onClose}>Cancel</Button>}
+        <Button onClick={save}>{editItem ? 'Save changes' : 'Add to pantry'}</Button>
+      </div>
+    </Card>
+  );
+};
+
+const SmartTextIntake = ({ onClose }) => {
+  const { pantry, setPantry } = useApp();
+  const [text, setText] = useState('');
+  const [candidates, setCandidates] = useState([]);
+  const [parsed, setParsed] = useState(false);
+
+  const parse = () => {
+    const results = parseSmartText(text);
+    setCandidates(results.map(r => ({ ...r, id: uid(), include: true })));
+    setParsed(true);
+  };
+
+  const toggleCandidate = (id) => {
+    setCandidates(candidates.map(c => c.id === id ? { ...c, include: !c.include } : c));
+  };
+
+  const updateCandidate = (id, field, value) => {
+    setCandidates(candidates.map(c => c.id === id ? { ...c, [field]: value } : c));
+  };
+
+  const saveAll = () => {
+    const toAdd = candidates.filter(c => c.include).map(c => ({
+      id: c.id,
+      ingredientId: c.ingredientId,
+      quantityLabel: c.quantityLabel,
+      category: c.category,
+      storage: c.storage,
+      expiryDate: c.expiryDate,
+      opened: c.opened,
+      openedDate: c.openedDate,
+      createdAt: new Date().toISOString(),
+    }));
+    if (toAdd.length === 0) { alert('No items selected.'); return; }
+    setPantry([...pantry, ...toAdd]);
+    setText(''); setCandidates([]); setParsed(false);
+    if (onClose) onClose();
+  };
+
+  return (
+    <div className="space-y-4">
+      <Card className="p-5 md:p-6 border-l-4 !border-l-lime-deep">
+        <div className="flex items-start gap-3 mb-3">
+          <div className="w-10 h-10 rounded-xl bg-lime/40 flex items-center justify-center">
+            <Icon name="Sparkles" size={18} className="text-forest" />
+          </div>
+          <div>
+            <h3 className="font-display font-bold text-ink">Smart Text Intake</h3>
+            <p className="text-xs text-ink-soft">Type naturally in English or Bahasa Indonesia. We'll parse candidates for your review.</p>
+          </div>
+        </div>
+        <textarea
+          value={text}
+          onChange={e => setText(e.target.value)}
+          placeholder="e.g. Tadi beli 2 telur, dada ayam 500 gram, tahu satu bungkus, sama susu yang sudah dibuka kemarin."
+          className="focus-ring w-full px-3.5 py-3 bg-cream border border-line rounded-xl text-sm text-ink placeholder:text-ink-mute min-h-[120px] resize-y"
+        />
+        <div className="flex items-center justify-between mt-3">
+          <span className="text-xs text-ink-mute">Mode: <span className="font-semibold text-forest">Deterministic parser</span> (bilingual)</span>
+          <Button onClick={parse} disabled={!text.trim()}><Icon name="Sparkles" size={14} /> Extract</Button>
+        </div>
+      </Card>
+
+      {parsed && (
+        <Card className="p-5 md:p-6">
+          <h3 className="font-display font-bold text-ink mb-1">Review candidates</h3>
+          <p className="text-xs text-ink-soft mb-4">Confirm or adjust before saving. Nothing is saved until you confirm.</p>
+          {candidates.length === 0 ? (
+            <div className="text-center py-6">
+              <p className="text-sm text-ink-soft">No ingredients detected. Try rephrasing.</p>
+            </div>
+          ) : (
+            <div className="space-y-2">
+              {candidates.map(c => {
+                const cat = INGREDIENT_CATALOG.find(i => i.id === c.ingredientId);
+                return (
+                  <div key={c.id} className={`flex items-center gap-3 p-3 rounded-xl border transition ${c.include ? 'bg-white border-line' : 'bg-sage-light/50 border-transparent opacity-60'}`}>
+                    <input type="checkbox" checked={c.include} onChange={() => toggleCandidate(c.id)} className="w-4 h-4 accent-forest" />
+                    <div className="w-9 h-9 rounded-lg bg-sage-light flex items-center justify-center text-lg">{cat?.emoji}</div>
+                    <div className="flex-1 min-w-0">
+                      <p className="text-sm font-semibold text-ink">{cat?.name} <span className="text-ink-mute font-normal">· {cat?.alias}</span></p>
+                      <div className="flex gap-2 mt-1 flex-wrap">
+                        <input value={c.quantityLabel} onChange={e => updateCandidate(c.id, 'quantityLabel', e.target.value)}
+                          className="px-2 py-0.5 text-xs bg-cream border border-line rounded-md w-24" />
+                        <select value={c.storage} onChange={e => updateCandidate(c.id, 'storage', e.target.value)}
+                          className="px-2 py-0.5 text-xs bg-cream border border-line rounded-md">
+                          <option value="fridge">Fridge</option>
+                          <option value="pantry">Pantry</option>
+                          <option value="freezer">Freezer</option>
+                        </select>
+                        <input type="date" value={c.expiryDate} onChange={e => updateCandidate(c.id, 'expiryDate', e.target.value)}
+                          className="px-2 py-0.5 text-xs bg-cream border border-line rounded-md" />
+                      </div>
+                      {c.opened && <span className="chip bg-lime/60 text-forest-deep text-[10px] mt-1"><Icon name="Unlock" size={9} /> Opened</span>}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          )}
+          <div className="flex justify-end gap-2 mt-4">
+            <Button variant="ghost" onClick={() => { setCandidates([]); setParsed(false); }}>Reset</Button>
+            <Button onClick={saveAll} disabled={candidates.filter(c => c.include).length === 0}>
+              <Icon name="Check" size={14} /> Save {candidates.filter(c => c.include).length} items
+            </Button>
+          </div>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+const CsvImport = ({ onClose }) => {
+  const { pantry, setPantry } = useApp();
+  const [rows, setRows] = useState([]);
+  const [errors, setErrors] = useState([]);
+  const [fileName, setFileName] = useState('');
+
+  const handleFile = (file) => {
+    if (!file) return;
+    setFileName(file.name);
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const text = e.target.result;
+      const lines = text.split(/\r?\n/).filter(l => l.trim());
+      if (lines.length < 2) { setErrors(['File must have a header row and at least one data row.']); return; }
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      const required = ['name', 'quantity', 'expiry'];
+      const missing = required.filter(r => !headers.includes(r));
+      if (missing.length) { setErrors([`Missing required columns: ${missing.join(', ')}`]); return; }
+      const parsed = [];
+      const errs = [];
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(',').map(c => c.trim());
+        const row = {};
+        headers.forEach((h, idx) => row[h] = cols[idx] || '');
+        const cat = INGREDIENT_CATALOG.find(c => c.name.toLowerCase() === row.name.toLowerCase() || c.alias.toLowerCase() === row.name.toLowerCase());
+        if (!cat) { errs.push(`Row ${i+1}: unknown ingredient "${row.name}"`); continue; }
+        const expiry = new Date(row.expiry);
+        if (isNaN(expiry)) { errs.push(`Row ${i+1}: invalid expiry date`); continue; }
+        parsed.push({
+          id: uid(),
+          ingredientId: cat.id,
+          quantityLabel: row.quantity,
+          category: cat.category,
+          storage: row.storage || cat.storage,
+          expiryDate: expiry.toISOString().slice(0,10),
+          opened: row.opened === 'true' || row.opened === '1',
+          openedDate: row.opened_date || null,
+          createdAt: new Date().toISOString(),
+        });
+      }
+      setRows(parsed);
+      setErrors(errs);
+    };
+    reader.readAsText(file);
+  };
+
+  const saveAll = () => {
+    if (rows.length === 0) return;
+    setPantry([...pantry, ...rows]);
+    setRows([]); setErrors([]); setFileName('');
+    if (onClose) onClose();
+  };
+
+  return (
+    <Card className="p-5 md:p-6 space-y-4">
+      <div>
+        <h3 className="font-display font-bold text-ink mb-1">CSV Import</h3>
+        <p className="text-xs text-ink-soft">Required columns: <code className="font-mono bg-sage-light px-1.5 py-0.5 rounded">name</code>, <code className="font-mono bg-sage-light px-1.5 py-0.5 rounded">quantity</code>, <code className="font-mono bg-sage-light px-1.5 py-0.5 rounded">expiry</code> (YYYY-MM-DD). Optional: <code className="font-mono bg-sage-light px-1.5 py-0.5 rounded">storage</code>, <code className="font-mono bg-sage-light px-1.5 py-0.5 rounded">opened</code>, <code className="font-mono bg-sage-light px-1.5 py-0.5 rounded">opened_date</code>.</p>
+      </div>
+      <label className="block">
+        <div className="border-2 border-dashed border-line rounded-xl p-8 text-center hover:border-forest hover:bg-sage-light transition cursor-pointer">
+          <Icon name="Upload" size={28} className="text-forest mx-auto mb-2" />
+          <p className="font-semibold text-ink text-sm">{fileName || 'Click to choose a CSV file'}</p>
+          <p className="text-xs text-ink-soft mt-1">UTF-8 encoded, comma separated</p>
+        </div>
+        <input type="file" accept=".csv" className="hidden" onChange={e => handleFile(e.target.files?.[0])} />
+      </label>
+
+      {errors.length > 0 && (
+        <div className="p-3 bg-crit/10 border border-crit/30 rounded-xl">
+          <p className="text-xs font-semibold text-crit mb-1">Validation issues:</p>
+          <ul className="text-xs text-crit/90 space-y-0.5">
+            {errors.map((e,i) => <li key={i}>· {e}</li>)}
+          </ul>
+        </div>
+      )}
+
+      {rows.length > 0 && (
+        <>
+          <div>
+            <p className="text-sm font-semibold text-ink mb-2">{rows.length} valid row{rows.length !== 1 ? 's' : ''} ready to import</p>
+            <div className="border border-line rounded-xl overflow-hidden max-h-64 overflow-y-auto scrollbar-thin">
+              <table className="w-full text-xs">
+                <thead className="bg-sage-light sticky top-0">
+                  <tr>
+                    <th className="text-left px-3 py-2 font-semibold text-ink-soft">Ingredient</th>
+                    <th className="text-left px-3 py-2 font-semibold text-ink-soft">Qty</th>
+                    <th className="text-left px-3 py-2 font-semibold text-ink-soft">Expiry</th>
+                    <th className="text-left px-3 py-2 font-semibold text-ink-soft">Storage</th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-line">
+                  {rows.map(r => {
+                    const cat = INGREDIENT_CATALOG.find(i => i.id === r.ingredientId);
+                    return (
+                      <tr key={r.id}>
+                        <td className="px-3 py-2">{cat?.emoji} {cat?.name}</td>
+                        <td className="px-3 py-2">{r.quantityLabel}</td>
+                        <td className="px-3 py-2">{formatDateShort(r.expiryDate)}</td>
+                        <td className="px-3 py-2 capitalize">{r.storage}</td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div className="flex justify-end gap-2">
+            <Button variant="ghost" onClick={() => { setRows([]); setErrors([]); setFileName(''); }}>Clear</Button>
+            <Button onClick={saveAll}><Icon name="Check" size={14} /> Import {rows.length}</Button>
+          </div>
+        </>
+      )}
+    </Card>
+  );
+};
+
+const ScanVoicePlaceholder = () => (
+  <Card className="p-8 text-center">
+    <div className="w-16 h-16 rounded-2xl bg-sage-light mx-auto flex items-center justify-center mb-4">
+      <Icon name="Camera" size={28} className="text-forest" />
+    </div>
+    <h3 className="font-display font-bold text-ink mb-1">Scan & Voice — Planned</h3>
+    <p className="text-sm text-ink-soft max-w-md mx-auto mb-4">
+      Receipt scanning, ingredient image recognition, and voice intake require device capabilities not available in this prototype. These entry points are intentionally marked unavailable rather than faked.
+    </p>
+    <div className="inline-flex items-center gap-2 chip bg-sage text-forest-deep">
+      <Icon name="Clock" size={12} /> Coming in P3
+    </div>
+  </Card>
+);
+
+/* ============================================================
+   SCREEN 4 — OPENED-STATE CLIFF (modal)
+   ============================================================ */
+const OpenedStateCliffModal = ({ item, onClose, onAskPip }) => {
+  if (!item) return null;
+  const cat = INGREDIENT_CATALOG.find(i => i.id === item.ingredientId);
+  const rule = SHELF_LIFE_RULES[item.ingredientId];
+  const original = new Date(item.expiryDate);
+  let effective = original;
+  let applied = 'unopened';
+  if (item.opened && item.openedDate && rule?.opened_days != null) {
+    effective = addDays(new Date(item.openedDate), rule.opened_days);
+    applied = 'opened';
+  }
+  const remainingOriginal = daysBetween(today(), original);
+  const remainingEffective = daysBetween(today(), effective);
+  const delta = remainingEffective - remainingOriginal;
+  const { status } = computeEffectiveExpiry(item);
+
+  // Timeline
+  const anchor = item.openedDate ? new Date(item.openedDate) : addDays(original, -(rule?.unopened_days || 7));
+  const totalSpan = Math.max(daysBetween(anchor, original) + 10, 30);
+  const pctOriginal = Math.min(100, Math.max(0, (daysBetween(anchor, original) / totalSpan) * 100));
+  const pctEffective = Math.min(100, Math.max(0, (daysBetween(anchor, effective) / totalSpan) * 100));
+  const pctToday = Math.min(100, Math.max(0, (daysBetween(anchor, today()) / totalSpan) * 100));
+
+  return (
+    <Modal open={true} onClose={onClose} title="Opened-State Cliff" maxWidth="max-w-2xl">
+      <div className="p-5 md:p-6 space-y-5">
+        <div className="flex items-center gap-4">
+          <div className="w-16 h-16 rounded-2xl bg-sage-light flex items-center justify-center text-4xl">{cat?.emoji}</div>
+          <div>
+            <h2 className="font-display text-2xl font-extrabold text-ink">{cat?.name}</h2>
+            <p className="text-sm text-ink-soft">{cat?.alias} · {item.quantityLabel}</p>
+          </div>
+        </div>
+
+        {/* Before / After comparison */}
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <div className="p-4 rounded-2xl bg-sage-light border border-line">
+            <div className="flex items-center gap-2 text-xs font-semibold text-ink-soft uppercase tracking-wide mb-2">
+              <Icon name="Package" size={14} /> Before opening
+            </div>
+            <p className="text-xs text-ink-soft">Original expiry</p>
+            <p className="font-display text-xl font-bold text-ink">{formatDate(original)}</p>
+            <p className="text-xs text-ink-soft mt-1">{remainingOriginal} days from today</p>
+          </div>
+          <div className={`p-4 rounded-2xl border-2 ${status === 'critical' ? 'border-crit bg-crit/5' : status === 'warning' ? 'border-warn bg-warn/5' : 'border-forest bg-forest/5'}`}>
+            <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-wide mb-2" style={{ color: status === 'critical' ? '#DC4545' : status === 'warning' ? '#D99B28' : '#245C43' }}>
+              <Icon name="Unlock" size={14} /> After opening
+            </div>
+            <p className="text-xs text-ink-soft">Effective expiry</p>
+            <p className="font-display text-xl font-bold text-ink">{formatDate(effective)}</p>
+            <p className="text-xs text-ink-soft mt-1">{remainingEffective} days from today</p>
+          </div>
+        </div>
+
+        {/* Timeline */}
+        <div className="p-4 rounded-2xl bg-cream border border-line">
+          <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-3">Shelf-life timeline</p>
+          <div className="relative h-10">
+            <div className="absolute inset-x-0 top-4 h-2 rounded-full timeline-bar opacity-40" />
+            {item.opened && <div className="absolute left-0 top-4 h-2 rounded-full timeline-bar-opened" style={{ width: `${pctEffective}%` }} />}
+            {/* Today marker */}
+            <div className="absolute top-0 bottom-0" style={{ left: `${pctToday}%` }}>
+              <div className="w-0.5 h-full bg-forest" />
+              <div className="absolute -top-0 -translate-x-1/2 chip bg-forest text-white text-[10px] !py-0.5 !px-1.5">Today</div>
+            </div>
+            {/* Original expiry marker */}
+            <div className="absolute top-3 -translate-x-1/2" style={{ left: `${pctOriginal}%` }}>
+              <div className="w-3 h-3 rounded-full bg-white border-2 border-ink-soft" />
+            </div>
+            {/* Effective expiry marker */}
+            {item.opened && (
+              <div className="absolute top-3 -translate-x-1/2" style={{ left: `${pctEffective}%` }}>
+                <div className="w-3 h-3 rounded-full bg-forest border-2 border-white" />
+              </div>
+            )}
+          </div>
+          <div className="flex justify-between text-[10px] text-ink-mute mt-2 font-mono">
+            <span>{formatDateShort(anchor)}</span>
+            <span>{formatDateShort(item.openedDate || original)}</span>
+            <span>{formatDateShort(effective)}</span>
+          </div>
+        </div>
+
+        {/* Rule */}
+        {rule ? (
+          <div className="p-4 rounded-2xl bg-white border border-line">
+            <div className="flex items-center gap-2 mb-2">
+              <Icon name="BookOpen" size={16} className="text-forest" />
+              <p className="text-sm font-semibold text-ink">Applied rule</p>
+            </div>
+            <p className="text-sm text-ink-soft leading-relaxed">{rule.note}</p>
+            {delta < 0 && (
+              <div className="mt-3 flex items-center gap-2 text-sm">
+                <Icon name="TrendingDown" size={16} className="text-warn" />
+                <span className="font-semibold text-warn">Shelf life shortened by {Math.abs(delta)} days</span>
+              </div>
+            )}
+          </div>
+        ) : (
+          <div className="p-4 rounded-2xl bg-warn/10 border border-warn/30">
+            <div className="flex items-center gap-2">
+              <Icon name="HelpCircle" size={16} className="text-warn" />
+              <p className="text-sm font-semibold text-ink">Review required</p>
+            </div>
+            <p className="text-xs text-ink-soft mt-1">No verified shelf-life rule for this ingredient. Please verify manually.</p>
+          </div>
+        )}
+
+        <div className="flex items-center justify-between pt-2 flex-wrap gap-2">
+          <Button variant="ghost" onClick={() => onAskPip(`Why did my ${cat?.name} expiry change?`)}>
+            <Icon name="MessageCircle" size={14} /> Ask Pip
+          </Button>
+          <Button onClick={onClose}>Done</Button>
+        </div>
+
+        <p className="text-[10px] text-ink-mute text-center pt-2 border-t border-line">
+          Source: {rule ? 'Verified shelf-life rule' : 'Manual review required'} · Estimated shelf life is not a food safety guarantee.
+        </p>
+      </div>
+    </Modal>
+  );
+};
+
+/* ============================================================
+   SCREEN 5 — RECIPE RESCUE
+   ============================================================ */
+const RecipeRescueScreen = ({ onAskPip }) => {
+  const { pantry, setPantry } = useApp();
+  const [selected, setSelected] = useState(null);
+  const recipes = useMemo(() => matchRecipes(pantry), [pantry]);
+  const top = recipes.slice(0, 3);
+  const rest = recipes.slice(3);
+
+  const markCooked = (recipe) => {
+    const toConsume = recipe.matched;
+    if (!confirm(`Mark ${toConsume.length} ingredient${toConsume.length !== 1 ? 's' : ''} as consumed?\n\n${toConsume.map(id => INGREDIENT_CATALOG.find(i => i.id === id)?.name).join(', ')}`)) return;
+    const newPantry = pantry.filter(p => !toConsume.includes(p.ingredientId));
+    setPantry(newPantry);
+    setSelected(null);
+  };
+
+  return (
+    <div className="space-y-6 animate-fade-in">
+      <div>
+        <h1 className="font-display text-2xl md:text-3xl font-extrabold text-ink">Recipe Rescue</h1>
+        <p className="text-sm text-ink-soft mt-1">Good food deserves a second chance. {recipes.length} recipe{recipes.length !== 1 ? 's' : ''} match your pantry.</p>
+      </div>
+
+      {top.length === 0 ? (
+        <Card className="p-10 text-center">
+          <div className="text-5xl mb-3">🍽️</div>
+          <p className="font-display font-bold text-ink mb-1">No recipes match yet</p>
+          <p className="text-sm text-ink-soft">Add a few ingredients to start getting rescue recommendations.</p>
+        </Card>
+      ) : (
+        <>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            {top.map((r, idx) => (
+              <Card key={r.id} hover onClick={() => setSelected(r)} className="overflow-hidden">
+                <div className="aspect-[4/3] relative overflow-hidden recipe-img">
+                  <img src={r.image} alt={r.name} loading="lazy" className="w-full h-full object-cover"
+                    onError={(e) => { e.target.style.display = 'none'; }} />
+                  {idx === 0 && (
+                    <div className="absolute top-3 left-3 chip bg-lime text-forest-deep font-bold">
+                      <Icon name="Star" size={11} /> Top match
+                    </div>
+                  )}
+                  <div className="absolute top-3 right-3 chip bg-white/95 backdrop-blur text-forest-deep">
+                    <Icon name="Clock" size={11} /> {r.duration}m
+                  </div>
+                  <div className="absolute bottom-3 left-3 right-3 flex gap-1.5 flex-wrap">
+                    <span className="chip bg-forest text-white text-[10px]">{Math.round(r.coverage * 100)}% match</span>
+                    {r.urgentRescued.length > 0 && (
+                      <span className="chip bg-warn text-white text-[10px]">
+                        <Icon name="Flame" size={10} /> Rescues {r.urgentRescued.length}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                <div className="p-4">
+                  <p className="text-[11px] font-semibold text-forest uppercase tracking-wider">{r.cuisine}</p>
+                  <h3 className="font-display text-lg font-bold text-ink mt-0.5">{r.name}</h3>
+                  <p className="text-xs text-ink-soft">{r.subtitle}</p>
+                  <div className="flex items-center gap-3 mt-3 text-xs">
+                    <span className="text-ok font-semibold inline-flex items-center gap-1">
+                      <Icon name="Check" size={12} /> {r.matched.length} have
+                    </span>
+                    {r.missing.length > 0 && (
+                      <span className="text-ink-mute inline-flex items-center gap-1">
+                        <Icon name="X" size={12} /> {r.missing.length} missing
+                      </span>
+                    )}
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </div>
+
+          {rest.length > 0 && (
+            <div>
+              <h3 className="font-display font-bold text-ink mb-3 px-1">More ideas</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                {rest.map(r => (
+                  <Card key={r.id} hover onClick={() => setSelected(r)} className="p-3 flex items-center gap-3">
+                    <div className="w-14 h-14 rounded-xl overflow-hidden shrink-0 recipe-img">
+                      <img src={r.image} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; }} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-display font-bold text-ink text-sm truncate">{r.name}</p>
+                      <p className="text-[11px] text-ink-soft">{r.cuisine} · {r.duration}m</p>
+                      <div className="flex items-center gap-2 mt-1">
+                        <span className="text-[10px] font-semibold text-ok">{Math.round(r.coverage * 100)}%</span>
+                        <div className="flex-1 h-1 bg-sage-light rounded-full overflow-hidden">
+                          <div className="h-full bg-ok" style={{ width: `${r.coverage * 100}%` }} />
+                        </div>
+                      </div>
+                    </div>
+                  </Card>
+                ))}
+              </div>
+            </div>
+          )}
+        </>
+      )}
+
+      {selected && <RecipeDetailModal recipe={selected} onClose={() => setSelected(null)} onMarkCooked={markCooked} onAskPip={onAskPip} />}
+    </div>
+  );
+};
+
+const RecipeDetailModal = ({ recipe, onClose, onMarkCooked, onAskPip }) => {
+  const { pantry } = useApp();
+  const available = new Set(pantry.map(p => p.ingredientId));
+  return (
+    <Modal open={true} onClose={onClose} title={recipe.name} maxWidth="max-w-2xl">
+      <div className="p-5 md:p-6 space-y-5">
+        <div className="aspect-[16/9] rounded-2xl overflow-hidden recipe-img">
+          <img src={recipe.image} alt={recipe.name} className="w-full h-full object-cover"
+            onError={(e) => { e.target.style.display = 'none'; }} />
+        </div>
+        <div>
+          <p className="text-xs font-semibold text-forest uppercase tracking-wider">{recipe.cuisine}</p>
+          <h2 className="font-display text-2xl font-extrabold text-ink">{recipe.name}</h2>
+          <p className="text-sm text-ink-soft">{recipe.subtitle}</p>
+          <div className="flex gap-2 mt-3 flex-wrap">
+            <span className="chip bg-sage text-forest-deep"><Icon name="Clock" size={11} /> {recipe.duration} min</span>
+            <span className="chip bg-ok/15 text-ok"><Icon name="Check" size={11} /> {recipe.matched.length} ingredients ready</span>
+            {recipe.urgentRescued.length > 0 && (
+              <span className="chip bg-warn/15 text-warn"><Icon name="Flame" size={11} /> Rescues {recipe.urgentRescued.length}</span>
+            )}
+          </div>
+        </div>
+
+        <div>
+          <h3 className="font-display font-bold text-ink mb-2">Ingredients</h3>
+          <ul className="space-y-1.5">
+            {recipe.ingredients.map(id => {
+              const cat = INGREDIENT_CATALOG.find(i => i.id === id);
+              const has = available.has(id);
+              return (
+                <li key={id} className={`flex items-center gap-2 p-2 rounded-lg ${has ? 'bg-ok/10' : 'bg-crit/10'}`}>
+                  <div className={`w-5 h-5 rounded-full flex items-center justify-center ${has ? 'bg-ok text-white' : 'bg-crit text-white'}`}>
+                    <Icon name={has ? 'Check' : 'X'} size={12} strokeWidth={3} />
+                  </div>
+                  <span className="text-sm">{cat?.emoji} {cat?.name}</span>
+                  <span className="text-xs text-ink-mute ml-auto">{cat?.alias}</span>
+                  {!has && SUBSTITUTIONS[id] && (
+                    <span className="text-[10px] text-forest font-semibold">Sub: {SUBSTITUTIONS[id][0]}</span>
+                  )}
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+
+        <div>
+          <h3 className="font-display font-bold text-ink mb-2">Method</h3>
+          <ol className="space-y-2">
+            {recipe.method.map((step, i) => (
+              <li key={i} className="flex gap-3">
+                <div className="w-6 h-6 rounded-full bg-forest text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">{i+1}</div>
+                <p className="text-sm text-ink leading-relaxed">{step}</p>
+              </li>
+            ))}
+          </ol>
+          <p className="text-[11px] text-ink-mute mt-3 italic">Source: {recipe.source}</p>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-sage-light border border-line">
+          <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-2">Ask Pip about this recipe</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="secondary" onClick={() => onAskPip(`Why does ${recipe.name} match my pantry?`)}>
+              <Icon name="HelpCircle" size={12} /> Why this matches
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => onAskPip(`What can I substitute in ${recipe.name}?`)}>
+              <Icon name="Repeat" size={12} /> Substitutions
+            </Button>
+            <Button size="sm" variant="secondary" onClick={() => onAskPip(`Can you simplify ${recipe.name}?`)}>
+              <Icon name="Zap" size={12} /> Simplify
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex gap-2 justify-end pt-2">
+          <Button variant="ghost" onClick={onClose}>Close</Button>
+          <Button onClick={() => onMarkCooked(recipe)}>
+            <Icon name="Check" size={14} /> Mark Cooked
+          </Button>
+        </div>
+      </div>
+    </Modal>
+  );
+};
+
+/* ============================================================
+   SCREEN 6 — ASK PIP
+   ============================================================ */
+const AskPipScreen = ({ initialPrompt }) => {
+  const { pantry, aiMode } = useApp();
+  const [messages, setMessages] = useState([
+    { role: 'pip', text: "Hi! I'm Pip, your kitchen companion. I can help you plan meals, explain expiry changes, and suggest substitutions — all grounded in verified data. What are we cooking today?", time: new Date() }
+  ]);
+  const [input, setInput] = useState('');
+  const [streaming, setStreaming] = useState(false);
+  const scrollRef = useRef(null);
+
+  useEffect(() => {
+    if (initialPrompt) {
+      setTimeout(() => send(initialPrompt), 300);
+    }
+  }, [initialPrompt]);
+
+  useEffect(() => {
+    if (scrollRef.current) scrollRef.current.scrollTop = scrollRef.current.scrollHeight;
+  }, [messages, streaming]);
+
+  const send = (text) => {
+    const prompt = text || input.trim();
+    if (!prompt) return;
+    setMessages(m => [...m, { role: 'user', text: prompt, time: new Date() }]);
+    setInput('');
+    setStreaming(true);
+    // Simulate streaming
+    setTimeout(() => {
+      const reply = pipOfflineReply(prompt, pantry);
+      setMessages(m => [...m, { role: 'pip', text: reply, time: new Date() }]);
+      setStreaming(false);
+    }, 700 + Math.random() * 500);
+  };
+
+  const suggestions = [
+    "What can I cook today?",
+    "What should I use first?",
+    "Help me rescue my ingredients.",
+    "Why did my milk expiry change?",
+    "What can replace this ingredient?",
+    "Bantu saya masak dari bahan yang tersedia.",
+  ];
+
+  const urgentCount = pantry.filter(p => {
+    const { status } = computeEffectiveExpiry(p);
+    return status === 'critical' || status === 'warning';
+  }).length;
+
+  return (
+    <div className="grid grid-cols-1 lg:grid-cols-[1fr_280px] gap-5 h-[calc(100vh-180px)] min-h-[500px] animate-fade-in">
+      <Card className="flex flex-col overflow-hidden">
+        <div className="p-4 border-b border-line flex items-center gap-3">
+          <PipAvatar size={40} />
+          <div>
+            <h2 className="font-display font-bold text-ink">Ask Pip</h2>
+            <p className="text-xs text-ink-soft">Your AI kitchen companion</p>
+          </div>
+          <div className="ml-auto">
+            <span className="chip bg-sage text-forest-deep text-[10px]">
+              <span className="w-1.5 h-1.5 rounded-full bg-forest dot-pulse" />
+              {aiMode === 'offline' ? 'Offline mode' : aiMode === 'connected' ? 'Connected' : 'Preview'}
+            </span>
+          </div>
+        </div>
+
+        <div ref={scrollRef} className="flex-1 overflow-y-auto scrollbar-thin p-4 space-y-4">
+          {messages.map((m, i) => (
+            <div key={i} className={`flex gap-3 animate-fade-in ${m.role === 'user' ? 'flex-row-reverse' : ''}`}>
+              {m.role === 'pip' ? <PipAvatar size={32} /> : (
+                <div className="w-8 h-8 rounded-full bg-forest text-white flex items-center justify-center text-xs font-bold">You</div>
+              )}
+              <div className={`max-w-[80%] ${m.role === 'user' ? 'items-end' : 'items-start'} flex flex-col`}>
+                <div className={`px-4 py-2.5 rounded-2xl text-sm leading-relaxed ${m.role === 'user' ? 'bg-forest text-white rounded-tr-sm' : 'pip-bubble border border-line rounded-tl-sm'}`}>
+                  {m.text}
+                </div>
+                <span className="text-[10px] text-ink-mute mt-1 px-1">{m.time.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}</span>
+              </div>
+            </div>
+          ))}
+          {streaming && (
+            <div className="flex gap-3 animate-fade-in">
+              <PipAvatar size={32} />
+              <div className="pip-bubble border border-line rounded-2xl rounded-tl-sm px-4 py-3">
+                <div className="flex gap-1">
+                  <span className="w-2 h-2 rounded-full bg-forest animate-pulse-soft" style={{ animationDelay: '0ms' }} />
+                  <span className="w-2 h-2 rounded-full bg-forest animate-pulse-soft" style={{ animationDelay: '200ms' }} />
+                  <span className="w-2 h-2 rounded-full bg-forest animate-pulse-soft" style={{ animationDelay: '400ms' }} />
+                </div>
+              </div>
+            </div>
+          )}
+        </div>
+
+        {messages.length <= 1 && (
+          <div className="px-4 pb-2">
+            <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-2">Try asking</p>
+            <div className="flex flex-wrap gap-2">
+              {suggestions.map(s => (
+                <button key={s} onClick={() => send(s)} className="chip bg-sage-light text-forest-deep hover:bg-sage transition text-xs">
+                  {s}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
+        <div className="p-3 border-t border-line">
+          <form onSubmit={(e) => { e.preventDefault(); send(); }} className="flex gap-2">
+            <Input
+              value={input}
+              onChange={e => setInput(e.target.value)}
+              placeholder="Ask Pip anything about your pantry..."
+              className="flex-1"
+            />
+            <Button type="submit" disabled={streaming || !input.trim()}>
+              <Icon name="Send" size={15} />
+            </Button>
+          </form>
+          <p className="text-[10px] text-ink-mute mt-2 text-center">
+            Pip uses verified pantry data. AI never modifies inventory without confirmation.
+          </p>
+        </div>
+      </Card>
+
+      <Card className="p-4 h-fit lg:sticky lg:top-4">
+        <h3 className="font-display font-bold text-ink text-sm mb-3">Pantry context</h3>
+        <div className="space-y-2 text-xs">
+          <div className="flex justify-between">
+            <span className="text-ink-soft">Total items</span>
+            <span className="font-semibold text-ink">{pantry.length}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-ink-soft">Urgent</span>
+            <span className={`font-semibold ${urgentCount > 0 ? 'text-warn' : 'text-ok'}`}>{urgentCount}</span>
+          </div>
+          <div className="flex justify-between">
+            <span className="text-ink-soft">Opened</span>
+            <span className="font-semibold text-ink">{pantry.filter(p => p.opened).length}</span>
+          </div>
+        </div>
+        <div className="mt-4 pt-4 border-t border-line">
+          <p className="text-[11px] text-ink-soft leading-relaxed">
+            Pip receives only the minimum necessary pantry context. Your data never leaves this device in offline mode.
+          </p>
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+/* ============================================================
+   SCREEN 7 — DATA LIBRARY
+   ============================================================ */
+const DataLibraryScreen = () => {
+  const [tab, setTab] = useState('ingredients');
+  return (
+    <div className="space-y-5 animate-fade-in">
+      <div>
+        <h1 className="font-display text-2xl md:text-3xl font-extrabold text-ink">Data Library</h1>
+        <p className="text-sm text-ink-soft mt-1">The verified foundation behind every calculation and recommendation.</p>
+      </div>
+
+      <Card className="p-4 md:p-5">
+        <div className="flex items-center gap-3 flex-wrap">
+          <div className="flex items-center gap-2">
+            <div className="w-10 h-10 rounded-xl bg-forest/10 flex items-center justify-center">
+              <Icon name="Database" size={18} className="text-forest" />
+            </div>
+            <div>
+              <p className="font-display font-bold text-ink text-sm">Dataset v{DATASET_MANIFEST.version}</p>
+              <p className="text-xs text-ink-soft">Updated {DATASET_MANIFEST.updated}</p>
+            </div>
+          </div>
+          <div className="ml-auto flex gap-2 flex-wrap">
+            <span className="chip bg-ok/15 text-ok"><Icon name="Check" size={11} /> {DATASET_MANIFEST.counts.ingredients} ingredients</span>
+            <span className="chip bg-ok/15 text-ok"><Icon name="Check" size={11} /> {DATASET_MANIFEST.counts.shelfLifeRules} shelf-life rules</span>
+            <span className="chip bg-ok/15 text-ok"><Icon name="Check" size={11} /> {DATASET_MANIFEST.counts.recipes} recipes</span>
+            <span className="chip bg-ok/15 text-ok"><Icon name="Check" size={11} /> {DATASET_MANIFEST.counts.substitutions} substitutions</span>
+          </div>
+        </div>
+      </Card>
+
+      <div className="flex gap-2 overflow-x-auto no-scrollbar">
+        {[
+          { k: 'ingredients', l: 'Ingredients', icon: 'Apple' },
+          { k: 'shelf', l: 'Shelf-life Rules', icon: 'Clock' },
+          { k: 'recipes', l: 'Recipes', icon: 'ChefHat' },
+          { k: 'subs', l: 'Substitutions', icon: 'Repeat' },
+          { k: 'sources', l: 'Sources', icon: 'BookOpen' },
+        ].map(t => (
+          <button key={t.k} onClick={() => setTab(t.k)}
+            className={`shrink-0 inline-flex items-center gap-2 px-4 py-2 rounded-xl font-semibold text-sm transition ${tab === t.k ? 'bg-forest text-white' : 'bg-white text-ink-soft border border-line hover:bg-sage-light'}`}>
+            <Icon name={t.icon} size={14} /> {t.l}
+          </button>
+        ))}
+      </div>
+
+      {tab === 'ingredients' && (
+        <Card className="overflow-hidden">
+          <div className="max-h-[60vh] overflow-y-auto scrollbar-thin">
+            <table className="w-full text-sm">
+              <thead className="bg-sage-light sticky top-0">
+                <tr>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Ingredient</th>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Alias (ID)</th>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Category</th>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Storage</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {INGREDIENT_CATALOG.map(i => (
+                  <tr key={i.id} className="hover:bg-sage-light">
+                    <td className="px-4 py-2.5"><span className="mr-2">{i.emoji}</span>{i.name}</td>
+                    <td className="px-4 py-2.5 text-ink-soft">{i.alias}</td>
+                    <td className="px-4 py-2.5"><span className="chip bg-sage-light text-forest-deep text-[10px]">{i.category}</span></td>
+                    <td className="px-4 py-2.5 capitalize text-ink-soft">{i.storage}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {tab === 'shelf' && (
+        <Card className="overflow-hidden">
+          <div className="max-h-[60vh] overflow-y-auto scrollbar-thin">
+            <table className="w-full text-sm">
+              <thead className="bg-sage-light sticky top-0">
+                <tr>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Ingredient</th>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Unopened (days)</th>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Opened (days)</th>
+                  <th className="text-left px-4 py-2.5 font-semibold text-ink-soft text-xs uppercase tracking-wide">Note</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-line">
+                {Object.entries(SHELF_LIFE_RULES).map(([id, r]) => {
+                  const cat = INGREDIENT_CATALOG.find(i => i.id === id);
+                  return (
+                    <tr key={id} className="hover:bg-sage-light">
+                      <td className="px-4 py-2.5">{cat?.emoji} {cat?.name}</td>
+                      <td className="px-4 py-2.5 font-mono text-ink">{r.unopened_days}</td>
+                      <td className="px-4 py-2.5 font-mono text-ink">{r.opened_days ?? '—'}</td>
+                      <td className="px-4 py-2.5 text-ink-soft text-xs">{r.note}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
+          </div>
+        </Card>
+      )}
+
+      {tab === 'recipes' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {RECIPES.map(r => (
+            <Card key={r.id} className="p-4">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-12 h-12 rounded-xl overflow-hidden recipe-img shrink-0">
+                  <img src={r.image} alt="" className="w-full h-full object-cover" onError={(e) => { e.target.style.display = 'none'; }} />
+                </div>
+                <div>
+                  <h4 className="font-display font-bold text-ink text-sm">{r.name}</h4>
+                  <p className="text-xs text-ink-soft">{r.cuisine} · {r.duration}m</p>
+                </div>
+              </div>
+              <p className="text-xs text-ink-soft mb-2">{r.subtitle}</p>
+              <div className="flex flex-wrap gap-1">
+                {r.ingredients.slice(0, 4).map(id => {
+                  const c = INGREDIENT_CATALOG.find(i => i.id === id);
+                  return <span key={id} className="chip bg-sage-light text-forest-deep text-[10px]">{c?.emoji} {c?.name}</span>;
+                })}
+                {r.ingredients.length > 4 && <span className="chip bg-sage-light text-forest-deep text-[10px]">+{r.ingredients.length - 4}</span>}
+              </div>
+              <p className="text-[10px] text-ink-mute mt-3 italic">Source: {r.source}</p>
+            </Card>
+          ))}
+        </div>
+      )}
+
+      {tab === 'subs' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+          {Object.entries(SUBSTITUTIONS).map(([id, subs]) => {
+            const cat = INGREDIENT_CATALOG.find(i => i.id === id);
+            return (
+              <Card key={id} className="p-4">
+                <div className="flex items-center gap-2 mb-2">
+                  <span className="text-xl">{cat?.emoji}</span>
+                  <span className="font-display font-bold text-ink">{cat?.name}</span>
+                </div>
+                <ul className="space-y-1">
+                  {subs.map((s, i) => (
+                    <li key={i} className="text-sm text-ink-soft flex items-center gap-2">
+                      <Icon name="ArrowRight" size={12} className="text-forest shrink-0" />
+                      {s}
+                    </li>
+                  ))}
+                </ul>
+              </Card>
+            );
+          })}
+        </div>
+      )}
+
+      {tab === 'sources' && (
+        <Card className="p-5">
+          <ul className="space-y-3">
+            {DATASET_MANIFEST.sources.map((s, i) => (
+              <li key={i} className="flex items-start gap-3 p-3 rounded-xl bg-sage-light">
+                <div className="w-8 h-8 rounded-lg bg-white flex items-center justify-center shrink-0">
+                  <Icon name="ShieldCheck" size={16} className="text-ok" />
+                </div>
+                <div className="flex-1">
+                  <p className="font-semibold text-ink text-sm">{s.name}</p>
+                  <p className="text-xs text-ink-soft">{s.type}</p>
+                </div>
+                <span className="chip bg-ok/15 text-ok text-[10px]"><Icon name="Check" size={10} /> Verified</span>
+              </li>
+            ))}
+          </ul>
+        </Card>
+      )}
+    </div>
+  );
+};
+
+/* ============================================================
+   SCREEN 8 — SETTINGS
+   ============================================================ */
+const SettingsScreen = () => {
+  const { pantry, setPantry, lang, setLang, theme, setTheme, aiMode, setAiMode, loadDemo, exportPantry, importPantry } = useApp();
+  const fileRef = useRef();
+
+  const clearAll = () => {
+    if (!confirm('Clear all pantry data? This cannot be undone.')) return;
+    setPantry([]);
+  };
+
+  return (
+    <div className="space-y-5 animate-fade-in max-w-3xl">
+      <div>
+        <h1 className="font-display text-2xl md:text-3xl font-extrabold text-ink">Settings</h1>
+        <p className="text-sm text-ink-soft mt-1">Preferences, data, and privacy.</p>
+      </div>
+
+      <Card className="p-5 space-y-4">
+        <h3 className="font-display font-bold text-ink">Preferences</h3>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <Field label="Language">
+            <Select value={lang} onChange={e => setLang(e.target.value)}>
+              <option value="en">English</option>
+              <option value="id">Bahasa Indonesia</option>
+            </Select>
+          </Field>
+          <Field label="Theme">
+            <Select value={theme} onChange={e => setTheme(e.target.value)}>
+              <option value="light">Light</option>
+              <option value="cream">Cream (default)</option>
+            </Select>
+          </Field>
+          <Field label="AI Mode">
+            <Select value={aiMode} onChange={e => setAiMode(e.target.value)}>
+              <option value="offline">Offline (deterministic)</option>
+              <option value="preview">Preview (illustrative)</option>
+              <option value="connected">Connected (requires endpoint)</option>
+            </Select>
+            <p className="text-[11px] text-ink-mute mt-1">Connected mode requires a user-configured endpoint. No API keys are embedded.</p>
+          </Field>
+        </div>
+      </Card>
+
+      <Card className="p-5 space-y-3">
+        <h3 className="font-display font-bold text-ink">Data</h3>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <Button variant="secondary" onClick={loadDemo}>
+            <Icon name="Fridge" size={14} /> Load Demo Fridge
+          </Button>
+          <Button variant="secondary" onClick={exportPantry}>
+            <Icon name="Download" size={14} /> Export pantry
+          </Button>
+          <Button variant="secondary" onClick={() => fileRef.current?.click()}>
+            <Icon name="Upload" size={14} /> Import pantry
+          </Button>
+          <Button variant="danger" onClick={clearAll}>
+            <Icon name="Trash2" size={14} /> Clear pantry
+          </Button>
+        </div>
+        <input ref={fileRef} type="file" accept=".json" className="hidden" onChange={e => importPantry(e.target.files?.[0])} />
+      </Card>
+
+      <Card className="p-5 space-y-3">
+        <h3 className="font-display font-bold text-ink">Dataset information</h3>
+        <div className="text-sm text-ink-soft space-y-1">
+          <p>Version: <span className="font-mono text-ink">{DATASET_MANIFEST.version}</span></p>
+          <p>Last updated: <span className="font-mono text-ink">{DATASET_MANIFEST.updated}</span></p>
+          <p>Ingredients: <span className="font-mono text-ink">{DATASET_MANIFEST.counts.ingredients}</span></p>
+          <p>Shelf-life rules: <span className="font-mono text-ink">{DATASET_MANIFEST.counts.shelfLifeRules}</span></p>
+          <p>Recipes: <span className="font-mono text-ink">{DATASET_MANIFEST.counts.recipes}</span></p>
+          <p>Substitutions: <span className="font-mono text-ink">{DATASET_MANIFEST.counts.substitutions}</span></p>
+        </div>
+      </Card>
+
+      <Card className="p-5 space-y-3">
+        <h3 className="font-display font-bold text-ink">Privacy</h3>
+        <p className="text-sm text-ink-soft leading-relaxed">
+          Your pantry data is stored locally in this browser. In offline mode, nothing leaves your device. Connected AI mode requires a user-configured endpoint — no API keys are embedded in the frontend.
+        </p>
+      </Card>
+
+      <Card className="p-5 border-l-4 !border-l-warn">
+        <div className="flex items-start gap-3">
+          <Icon name="AlertTriangle" size={18} className="text-warn shrink-0 mt-0.5" />
+          <div>
+            <h3 className="font-display font-bold text-ink">Food safety disclaimer</h3>
+            <p className="text-sm text-ink-soft leading-relaxed mt-1">
+              Estimated shelf life is not a food safety guarantee. Always use your senses and follow official food safety guidance. When in doubt, throw it out.
+            </p>
+          </div>
+        </div>
+      </Card>
+    </div>
+  );
+};
+
+/* ============================================================
+   ITEM DETAIL DRAWER (CRUD)
+   ============================================================ */
+const ItemDrawer = ({ item, onClose }) => {
+  const { pantry, setPantry, setCliffItem, setAskPrompt } = useApp();
+  const [editing, setEditing] = useState(false);
+  if (!item) return null;
+  const cat = INGREDIENT_CATALOG.find(i => i.id === item.ingredientId);
+  const meta = computeEffectiveExpiry(item);
+
+  const markOpened = () => {
+    setPantry(pantry.map(p => p.id === item.id ? { ...p, opened: true, openedDate: today().toISOString().slice(0,10) } : p));
+    setCliffItem({ ...item, opened: true, openedDate: today().toISOString().slice(0,10) });
+  };
+
+  const markConsumed = () => {
+    if (!confirm(`Mark ${cat?.name} as consumed?`)) return;
+    setPantry(pantry.filter(p => p.id !== item.id));
+    onClose();
+  };
+
+  const deleteItem = () => {
+    if (!confirm(`Delete ${cat?.name}?`)) return;
+    setPantry(pantry.filter(p => p.id !== item.id));
+    onClose();
+  };
+
+  const askPip = (q) => {
+    setAskPrompt(q);
+    onClose();
+  };
+
+  return (
+    <Drawer open={true} onClose={onClose} title={cat?.name || 'Item'}>
+      <div className="p-5 space-y-5">
+        <div className="flex items-center gap-4">
+          <div className="w-20 h-20 rounded-2xl bg-sage-light flex items-center justify-center text-5xl">{cat?.emoji}</div>
+          <div>
+            <h2 className="font-display text-xl font-extrabold text-ink">{cat?.name}</h2>
+            {cat?.alias && <p className="text-sm text-ink-soft">{cat.alias}</p>}
+            <div className="mt-2"><UrgencyBadge status={meta.status} remaining={meta.remaining} /></div>
+          </div>
+        </div>
+
+        <div className="grid grid-cols-2 gap-3">
+          <InfoTile label="Quantity" value={item.quantityLabel} />
+          <InfoTile label="Category" value={cat?.category} />
+          <InfoTile label="Storage" value={item.storage} />
+          <InfoTile label="Effective expiry" value={formatDateShort(meta.effective)} />
+          <InfoTile label="Original expiry" value={formatDateShort(item.expiryDate)} />
+          <InfoTile label="Opened" value={item.opened ? `Yes (${formatDateShort(item.openedDate)})` : 'No'} />
+        </div>
+
+        {item.opened && meta.rule && (
+          <button onClick={() => setCliffItem(item)} className="w-full p-4 rounded-2xl bg-lime/30 border border-lime-deep/30 text-left hover:bg-lime/50 transition">
+            <div className="flex items-center gap-2 mb-1">
+              <Icon name="TrendingDown" size={16} className="text-forest" />
+              <span className="font-display font-bold text-forest-deep text-sm">View Opened-State Cliff</span>
+            </div>
+            <p className="text-xs text-forest-deep">See how opening changed the expiry estimate.</p>
+          </button>
+        )}
+
+        {!item.opened && (
+          <Button variant="lime" onClick={markOpened} className="w-full">
+            <Icon name="Unlock" size={14} /> Mark as opened
+          </Button>
+        )}
+
+        <div className="flex gap-2">
+          <Button variant="secondary" onClick={() => setEditing(true)} className="flex-1">
+            <Icon name="Edit3" size={14} /> Edit
+          </Button>
+          <Button variant="secondary" onClick={markConsumed} className="flex-1">
+            <Icon name="Check" size={14} /> Consumed
+          </Button>
+        </div>
+
+        <div className="p-4 rounded-2xl bg-sage-light">
+          <p className="text-xs font-semibold text-ink-soft uppercase tracking-wide mb-2">Ask Pip</p>
+          <div className="flex flex-wrap gap-2">
+            <Button size="sm" variant="secondary" onClick={() => askPip(`Why did my ${cat?.name} expiry change?`)}>Why did expiry change?</Button>
+            <Button size="sm" variant="secondary" onClick={() => askPip(`What can I substitute for ${cat?.name}?`)}>Substitutions</Button>
+            <Button size="sm" variant="secondary" onClick={() => askPip(`What can I cook with ${cat?.name}?`)}>Recipes</Button>
+          </div>
+        </div>
+
+        <button onClick={deleteItem} className="w-full text-center text-sm text-crit hover:underline py-2">
+          <Icon name="Trash2" size={14} className="inline mr-1" /> Delete item
+        </button>
+      </div>
+
+      <Modal open={editing} onClose={() => setEditing(false)} title={`Edit ${cat?.name}`}>
+        <div className="p-5">
+          <ManualAddForm editItem={item} onSaved={() => setEditing(false)} />
+        </div>
+      </Modal>
+    </Drawer>
+  );
+};
+
+const InfoTile = ({ label, value }) => (
+  <div className="p-3 rounded-xl bg-sage-light">
+    <p className="text-[10px] font-semibold text-ink-soft uppercase tracking-wide">{label}</p>
+    <p className="text-sm font-semibold text-ink mt-0.5 capitalize">{value}</p>
+  </div>
+);
+
+/* ============================================================
+   APP SHELL + NAVIGATION
+   ============================================================ */
+const App = () => {
+  const [pantry, setPantryState] = useState(() => loadPantry() || []);
+  const [screen, setScreen] = useState('overview');
+  const [mobileNav, setMobileNav] = useState(false);
+  const [quickAddOpen, setQuickAddOpen] = useState(false);
+  const [selectedItem, setSelectedItem] = useState(null);
+  const [cliffItem, setCliffItem] = useState(null);
+  const [askPrompt, setAskPrompt] = useState(null);
+  const [lang, setLang] = useState('en');
+  const [theme, setTheme] = useState('cream');
+  const [aiMode, setAiMode] = useState(AI_MODE);
+
+  const setPantry = (items) => {
+    setPantryState(items);
+    savePantry(items);
+  };
+
+  const loadDemo = () => {
+    if (pantry.length > 0 && !confirm('This will add demo items to your existing pantry. Continue?')) return;
+    setPantry([...pantry, ...buildDemoFridge()]);
+  };
+
+  const exportPantry = () => {
+    const data = JSON.stringify(pantry, null, 2);
+    const blob = new Blob([data], { type: 'application/json' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `pantry-triage-${new Date().toISOString().slice(0,10)}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  const importPantry = (file) => {
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      try {
+        const data = JSON.parse(e.target.result);
+        if (!Array.isArray(data)) { alert('Invalid file format.'); return; }
+        if (!confirm(`Import ${data.length} items? This will add to your existing pantry.`)) return;
+        setPantry([...pantry, ...data]);
+      } catch (err) { alert('Failed to parse file.'); }
+    };
+    reader.readAsText(file);
+  };
+
+  const navigate = (s) => {
+    setScreen(s);
+    setMobileNav(false);
+    setAskPrompt(null);
+  };
+
+  const ctx = useMemo(() => ({
+    pantry, setPantry, lang, setLang, theme, setTheme, aiMode, setAiMode,
+    loadDemo, exportPantry, importPantry,
+  }), [pantry, lang, theme, aiMode]);
+
+  const navItems = [
+    { k: 'overview', l: 'Overview', icon: 'LayoutGrid' },
+    { k: 'pantry', l: 'My Pantry', icon: 'Package' },
+    { k: 'recipes', l: 'Recipe Rescue', icon: 'ChefHat' },
+    { k: 'pip', l: 'Ask Pip', icon: 'MessageCircle' },
+    { k: 'data', l: 'Data Library', icon: 'Database' },
+    { k: 'settings', l: 'Settings', icon: 'Settings' },
+  ];
+
+  return (
+    <AppContext.Provider value={ctx}>
+      <div className="min-h-screen flex">
+        {/* Desktop sidebar */}
+        <aside className="hidden md:flex flex-col w-60 border-r border-line bg-white shrink-0 sticky top-0 h-screen">
+          <div className="p-5 border-b border-line">
+            <div className="flex items-center gap-2.5">
+              <BrandMark size={32} />
+              <div>
+                <p className="font-display font-extrabold text-ink leading-tight">Pantry Triage</p>
+                <p className="text-[10px] text-ink-soft uppercase tracking-wider">Less waste. More taste.</p>
+              </div>
+            </div>
+          </div>
+          <nav className="flex-1 p-3 space-y-0.5 overflow-y-auto scrollbar-thin">
+            {navItems.map(n => (
+              <button key={n.k} onClick={() => navigate(n.k)}
+                className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold transition ${screen === n.k ? 'bg-forest text-white' : 'text-ink-soft hover:bg-sage-light hover:text-ink'}`}>
+                <Icon name={n.icon} size={17} />
+                {n.l}
+                {n.k === 'pip' && (
+                  <span className="ml-auto chip bg-lime text-forest-deep text-[9px] !py-0 !px-1.5">
+                    <span className="w-1 h-1 rounded-full bg-forest dot-pulse" />
+                  </span>
+                )}
+              </button>
+            ))}
+          </nav>
+          <div className="p-3 border-t border-line">
+            <button onClick={() => setQuickAddOpen(true)}
+              className="w-full btn-press focus-ring flex items-center justify-center gap-2 px-3 py-2.5 rounded-xl bg-lime text-forest-deep font-bold text-sm shadow-soft hover:bg-lime-deep transition">
+              <Icon name="Plus" size={16} /> Quick Add
+            </button>
+            <p className="text-[10px] text-ink-mute text-center mt-3">
+              Code Olympics Winter 2026<br/>Lane 4 · Freestyle
+            </p>
+          </div>
+        </aside>
+
+        {/* Main */}
+        <main className="flex-1 min-w-0">
+          {/* Mobile top bar */}
+          <div className="md:hidden sticky top-0 z-30 bg-white/95 backdrop-blur border-b border-line">
+            <div className="flex items-center gap-3 px-4 py-3">
+              <button onClick={() => setMobileNav(!mobileNav)} className="p-1.5 rounded-lg hover:bg-sage-light">
+                <Icon name={mobileNav ? 'X' : 'Menu'} size={20} />
+              </button>
+              <div className="flex items-center gap-2">
+                <BrandMark size={24} />
+                <span className="font-display font-extrabold text-ink">Pantry Triage</span>
+              </div>
+              <button onClick={() => setQuickAddOpen(true)} className="ml-auto p-2 rounded-xl bg-lime text-forest-deep">
+                <Icon name="Plus" size={18} />
+              </button>
+            </div>
+            {mobileNav && (
+              <div className="border-t border-line p-2 animate-fade-in">
+                {navItems.map(n => (
+                  <button key={n.k} onClick={() => navigate(n.k)}
+                    className={`w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-semibold ${screen === n.k ? 'bg-forest text-white' : 'text-ink-soft'}`}>
+                    <Icon name={n.icon} size={17} /> {n.l}
+                  </button>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="p-4 md:p-6 lg:p-8 max-w-7xl mx-auto pb-24 md:pb-8">
+            {screen === 'overview' && <OverviewScreen onNavigate={navigate} onQuickAdd={() => setQuickAddOpen(true)} />}
+            {screen === 'pantry' && <PantryScreen onOpenItem={setSelectedItem} onQuickAdd={() => setQuickAddOpen(true)} />}
+            {screen === 'recipes' && <RecipeRescueScreen onAskPip={(q) => { setAskPrompt(q); navigate('pip'); }} />}
+            {screen === 'pip' && <AskPipScreen initialPrompt={askPrompt} />}
+            {screen === 'data' && <DataLibraryScreen />}
+            {screen === 'settings' && <SettingsScreen />}
+          </div>
+
+          {/* Mobile bottom nav */}
+          <nav className="md:hidden fixed bottom-0 inset-x-0 bg-white border-t border-line z-30">
+            <div className="grid grid-cols-5">
+              {[
+                { k: 'overview', l: 'Home', icon: 'LayoutGrid' },
+                { k: 'pantry', l: 'Pantry', icon: 'Package' },
+                { k: 'quickadd', l: 'Add', icon: 'Plus', special: true },
+                { k: 'recipes', l: 'Recipes', icon: 'ChefHat' },
+                { k: 'pip', l: 'Pip', icon: 'MessageCircle' },
+              ].map(n => (
+                <button key={n.k}
+                  onClick={() => n.special ? setQuickAddOpen(true) : navigate(n.k)}
+                  className={`flex flex-col items-center gap-0.5 py-2.5 transition ${n.special ? '' : screen === n.k ? 'text-forest' : 'text-ink-mute'}`}>
+                  {n.special ? (
+                    <div className="w-11 h-11 -mt-5 rounded-2xl bg-lime text-forest-deep flex items-center justify-center shadow-soft">
+                      <Icon name={n.icon} size={20} strokeWidth={2.5} />
+                    </div>
+                  ) : (
+                    <Icon name={n.icon} size={20} />
+                  )}
+                  <span className={`text-[10px] font-semibold ${n.special ? 'text-forest' : ''}`}>{n.l}</span>
+                </button>
+              ))}
+            </div>
+          </nav>
+        </main>
+      </div>
+
+      {/* Quick Add Drawer */}
+      <Drawer open={quickAddOpen} onClose={() => setQuickAddOpen(false)} title="Quick Add">
+        <div className="p-4">
+          <QuickAddScreen onClose={() => setQuickAddOpen(false)} />
+        </div>
+      </Drawer>
+
+      {/* Item Detail Drawer */}
+      {selectedItem && <ItemDrawer item={selectedItem} onClose={() => setSelectedItem(null)} />}
+
+      {/* Opened-State Cliff Modal */}
+      {cliffItem && <OpenedStateCliffModal item={cliffItem} onClose={() => setCliffItem(null)} onAskPip={(q) => { setAskPrompt(q); setCliffItem(null); navigate('pip'); }} />}
+    </AppContext.Provider>
+  );
+};
+
+/* ---------- MOUNT ---------- */
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
+</script>
+</body>
+</html>
