@@ -17,3 +17,5 @@ export async function signUp(email:string,password:string){await request('/auth/
 export async function signOut(s:Session){await request('/auth/v1/logout','POST',undefined,s.access_token)}
 export async function uploadPantry(s:Session,items:Item[]){if(!validatePantry(items))throw Error('Invalid pantry');await request('/rest/v1/pantry_backups?on_conflict=user_id','POST',{user_id:s.user.id,items,updated_at:new Date().toISOString()},s.access_token,'resolution=merge-duplicates,return=minimal')}
 export async function downloadPantry(s:Session):Promise<Item[]|null>{const rows=await request('/rest/v1/pantry_backups?select=items&user_id=eq.'+encodeURIComponent(s.user.id),'GET',undefined,s.access_token);if(!Array.isArray(rows))throw Error('Invalid backup');if(!rows.length)return null;if(!validatePantry(rows[0].items))throw Error('Invalid backup');return rows[0].items}
+
+export async function askRecipeAssistant(s:Session,items:Item[]):Promise<string>{const data=await request('/functions/v1/recipe-assistant','POST',{ingredients:items.slice(0,100).map(i=>i.name.slice(0,100))},s.access_token);if(typeof data?.answer!=='string')throw Error('No AI response');return data.answer}
