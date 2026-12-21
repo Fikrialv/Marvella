@@ -3,10 +3,12 @@ test('pantry intake persists and recipes appear',async({page})=>{
  await page.route('**/rest/v1/ingredients?**',route=>route.abort());
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'Marvella Pantry'})).toBeVisible();
+ await page.getByRole('button',{name:'+ Add',exact:true}).click();
  await expect(page.locator('datalist option').first()).toBeAttached();
  await page.getByLabel('Ingredients separated by commas').fill('carrot, potato, onion');
  await page.getByRole('button',{name:'Review ingredients'}).click();
  await page.getByRole('button',{name:/confirm/i}).click();
+ await page.getByRole('button',{name:'Recipes',exact:true}).click();
  await expect(page.getByRole('heading',{name:'Carrot and potato soup'})).toBeVisible();
  await page.reload();
  await expect(page.getByRole('heading',{name:'Carrot and potato soup'})).toBeVisible();
