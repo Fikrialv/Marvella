@@ -68,3 +68,5 @@ function App() {
       <button onClick={() => { if (save(items.filter(row => row.id !== i.id)) && editing === i.id) { setEditing(null); setName(''); setQty(''); setExpiry('') } }}>Remove</button></article>)}</div><section className="panel" id="rescue"><h2>Rescue planner</h2><p>Review opened or near-expiry ingredients first. This is a rule-based planner, not AI or food safety advice.</p>{items.filter(i=>["critical","warning","review"].includes(itemUrgency(i,localDate()))).map(i=><article key={i.id}><strong>{i.name}</strong><span>{itemUrgency(i,localDate())}</span></article>)}<p>Recipe dataset is not available yet.</p></section></section></div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
+
+if (import.meta.env.PROD && 'serviceWorker' in navigator) window.addEventListener('load',()=>{navigator.serviceWorker.register('/sw.js').catch(()=>console.warn('Offline setup unavailable'))})
