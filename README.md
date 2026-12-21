@@ -1,4 +1,4 @@
-# Marvella — Pantry Triage
+# Marvella
 
 Code Olympics Winter 2026 — Lane 4: Freestyle
 
