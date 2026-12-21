@@ -1,7 +1,9 @@
 import {test,expect} from '@playwright/test';
 test('pantry intake persists and recipes appear',async({page})=>{
+ await page.route('**/rest/v1/ingredients?**',route=>route.abort());
  await page.goto('/');
  await expect(page.getByRole('heading',{name:'Marvella Pantry'})).toBeVisible();
+ await expect(page.locator('datalist option').first()).toBeAttached();
  await page.getByLabel('Ingredients separated by commas').fill('carrot, potato, onion');
  await page.getByRole('button',{name:'Review ingredients'}).click();
  await page.getByRole('button',{name:/confirm/i}).click();
@@ -18,3 +20,5 @@ test('mobile viewport and manifest',async({page})=>{
  expect(manifest.ok()).toBeTruthy();
  expect((await manifest.json()).icons.length).toBeGreaterThan(0);
 });
+
+test('offline shell survives reload',async({page,context})=>{await page.goto('/');await page.evaluate(()=>navigator.serviceWorker.ready);await page.reload();await expect.poll(()=>page.evaluate(()=>!!navigator.serviceWorker.controller)).toBe(true);await context.setOffline(true);await page.reload();await expect(page.getByRole('heading',{name:'Marvella Pantry'})).toBeVisible();});
