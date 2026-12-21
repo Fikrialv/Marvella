@@ -9,7 +9,8 @@
     "skipLibCheck": true,
     "types": [
       "react",
-      "react-dom"
+      "react-dom",
+      "vite/client"
     ],
     "lib": [
       "ES2022",
