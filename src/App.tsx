@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Hono } from 'hono'
 import './style.css'
+import { fetchCloudCatalog } from './core/cloud'
 import { localDate } from './core/expiry'
 
 import { matchIngredient, parseIntake, markOpened, itemUrgency, validatePantry, type Ingredient, type Item } from './core/pantry'
@@ -39,7 +40,7 @@ function App() {
       setItems(saved)
       setReady(true)
     } catch { setMessage('Saved pantry could not be read. Your stored data is preserved.') }
-    Promise.resolve(local.request('/catalog')).then(r => r.json()).then(rows => {
+    fetchCloudCatalog().catch(()=>Promise.resolve(local.request('/catalog')).then(r=>r.json())).then(rows => {
       if (!Array.isArray(rows) || !rows.every(i => i && typeof i.id === 'string' && typeof i.name === 'string' && Array.isArray(i.aliases) && i.aliases.every((x:unknown) => typeof x === 'string'))) throw Error()
       setIngredients(rows)
     }).catch(() => setMessage('Catalog unavailable. Custom items are available.'))
