@@ -2,7 +2,7 @@ import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Hono } from 'hono'
 import './style.css'
-import { fetchCloudCatalog,signIn,signUp,signOut,uploadPantry,downloadPantry,type Session } from './core/cloud'
+import { fetchCloudCatalog,signIn,signUp,signOut,uploadPantry,downloadPantry,askRecipeAssistant,type Session } from './core/cloud'
 import {matchRecipes,substitutions} from './core/recipes'
 import { localDate } from './core/expiry'
 
@@ -33,6 +33,7 @@ function App() {
   const [password,setPassword]=useState('')
   const [busy,setBusy]=useState(false)
   const [cloudMessage,setCloudMessage]=useState('')
+  const [aiAnswer,setAiAnswer]=useState('')
   const [backup,setBackup]=useState<Item[]|null>(null)
   async function cloudAction(action:()=>Promise<void>){setBusy(true);setCloudMessage('');try{await action()}catch(e){setCloudMessage(e instanceof Error?e.message:'Cloud operation failed')}finally{setBusy(false)}}
   const [message, setMessage] = useState('')
@@ -77,7 +78,7 @@ function App() {
     {items.length === 0 && <p>No pantry items yet.</p>}
     <div className="inventory-tools"><label>Search pantry<input value={search} onChange={e=>setSearch(e.target.value)}/></label><label>Urgency<select value={filter} onChange={e=>setFilter(e.target.value)}>{["all","critical","warning","review","unknown","stable"].map(s=><option key={s}>{s}</option>)}</select></label></div>{items.filter(i=>i.name.toLowerCase().includes(search.trim().toLowerCase())&&(filter==="all"||itemUrgency(i,localDate())===filter)).map(i => <article key={i.id}><strong>{i.name}</strong> {i.qtyLabel} <span className="urgency">{itemUrgency(i, localDate())}</span>
       <button disabled={!!i.openedOn} onClick={()=>save(items.map(row=>row.id===i.id?markOpened(row,localDate()):row))}>{i.openedOn?`Opened ${i.openedOn}`:"Mark opened"}</button><button onClick={() => {setEditing(i.id);setName(i.name);setQty(i.qtyLabel);setExpiry(i.expiryDate ?? '')}}>Edit</button>
-      <button onClick={() => { if (save(items.filter(row => row.id !== i.id)) && editing === i.id) { setEditing(null); setName(''); setQty(''); setExpiry('') } }}>Remove</button></article>)}</div><section className="panel" id="rescue"><h2>Rescue planner</h2><p>Review opened or near-expiry ingredients first. This is a rule-based planner, not AI or food safety advice.</p>{items.filter(i=>["critical","warning","review"].includes(itemUrgency(i,localDate()))).map(i=><article key={i.id}><strong>{i.name}</strong><span>{itemUrgency(i,localDate())}</span></article>)}<p>Original starter recipes. Check ingredient condition and quantities before cooking. Discard unsafe food.</p>{matchRecipes(items).length===0&&<p>Add matching ingredients to see recipes.</p>}{matchRecipes(items).map(r=><section key={r.id}><h3>{r.name}</h3><p>{r.matched}/{r.ingredients.length} ingredients available (quantity not checked)</p><p>Missing: {r.missing.join(', ')||'None'}</p>{r.missing.filter(i=>substitutions[i]).map(i=><p key={i}>Possible alternative for {i}: {substitutions[i].join(', ')}</p>)}<ol>{r.steps.map(s=><li key={s}>{s}</li>)}</ol></section>)}</section></section></div>
+      <button onClick={() => { if (save(items.filter(row => row.id !== i.id)) && editing === i.id) { setEditing(null); setName(''); setQty(''); setExpiry('') } }}>Remove</button></article>)}</div><section className="panel" id="rescue"><h2>Rescue planner</h2><section><h3>Gemini AI assistant</h3><p>Sign in to request suggestions. Only ingredient names are sent to Gemini when you click the button.</p><button disabled={!session||busy||!items.length} onClick={()=>{if(session)void cloudAction(async()=>{setAiAnswer('');setAiAnswer(await askRecipeAssistant(session,items))})}}>Ask Gemini</button><p role="status">{cloudMessage}</p>{aiAnswer&&<p style={{whiteSpace:"pre-wrap"}}>{aiAnswer}</p>}</section><p>Review opened or near-expiry ingredients first. This is a rule-based planner, not AI or food safety advice.</p>{items.filter(i=>["critical","warning","review"].includes(itemUrgency(i,localDate()))).map(i=><article key={i.id}><strong>{i.name}</strong><span>{itemUrgency(i,localDate())}</span></article>)}<p>Original starter recipes. Check ingredient condition and quantities before cooking. Discard unsafe food.</p>{matchRecipes(items).length===0&&<p>Add matching ingredients to see recipes.</p>}{matchRecipes(items).map(r=><section key={r.id}><h3>{r.name}</h3><p>{r.matched}/{r.ingredients.length} ingredients available (quantity not checked)</p><p>Missing: {r.missing.join(', ')||'None'}</p>{r.missing.filter(i=>substitutions[i]).map(i=><p key={i}>Possible alternative for {i}: {substitutions[i].join(', ')}</p>)}<ol>{r.steps.map(s=><li key={s}>{s}</li>)}</ol></section>)}</section></section></div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
 
