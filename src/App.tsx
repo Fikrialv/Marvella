@@ -2,9 +2,10 @@ import React, { useEffect, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { Hono } from 'hono'
 import './style.css'
+import { assessExpiry, localDate } from './core/expiry'
 
 type Ingredient = {id:string, name:string, aliases:string[]}
-type Item = {id:string, ingredientId:string|null, name:string, qtyLabel:string}
+type Item = {id:string, ingredientId:string|null, name:string, qtyLabel:string, expiryDate?:string}
 const key = 'marvella.pantry.v1'
 const local = new Hono().get('/catalog', async c => {
   const response = await fetch('./data/ingredient_catalog.json')
@@ -29,6 +30,7 @@ function App() {
   const [message, setMessage] = useState('')
   const [name, setName] = useState('')
   const [qty, setQty] = useState('')
+  const [expiry, setExpiry] = useState('')
   const [editing, setEditing] = useState<string|null>(null)
   useEffect(() => {
     try {
@@ -51,17 +53,18 @@ function App() {
       e.preventDefault()
       if (!ready || !name.trim()) return
       const match = ingredients.find(i => i.aliases.some(a => a.toLowerCase() === name.trim().toLowerCase()))
-      const item = {id:editing ?? crypto.randomUUID(), ingredientId:match?.id ?? null, name:match?.name ?? name.trim(), qtyLabel:qty.trim()}
-      if (save(editing ? items.map(i => i.id === editing ? item : i) : [...items,item])) {setEditing(null); setName(''); setQty('')}
+      const item = {id:editing ?? crypto.randomUUID(), ingredientId:match?.id ?? null, name:match?.name ?? name.trim(), qtyLabel:qty.trim(), expiryDate:expiry}
+      if (save(editing ? items.map(i => i.id === editing ? item : i) : [...items,item])) {setEditing(null); setName(''); setQty(''); setExpiry('')}
     }}>
       <label>Ingredient<input required list="names" value={name} onChange={e => setName(e.target.value)}/></label>
       <datalist id="names">{ingredients.flatMap(i => [...new Set(i.aliases)].map(a => <option key={i.id+a} value={a}/>))}</datalist>
       <label>Quantity<input value={qty} onChange={e => setQty(e.target.value)}/></label>
+      <label>Expiry date (optional)<input type="date" value={expiry} onChange={e => setExpiry(e.target.value)}/></label>
       <button disabled={!ready}>{editing ? 'Save changes' : 'Add item'}</button>
-    </form><p role="status">{message}</p></div><div className="panel"><h2 id="inventory">Pantry Inventory</h2>
+    </form><p role="status">{message}</p></div><div className="panel"><h2 id="inventory">Pantry Inventory</h2><p>Dates are reminders, not a guarantee of food safety.</p>
     {items.length === 0 && <p>No pantry items yet.</p>}
-    {items.map(i => <article key={i.id}><strong>{i.name}</strong> {i.qtyLabel}
-      <button onClick={() => {setEditing(i.id);setName(i.name);setQty(i.qtyLabel)}}>Edit</button>
-      <button onClick={() => { if (save(items.filter(row => row.id !== i.id)) && editing === i.id) { setEditing(null); setName(''); setQty('') } }}>Remove</button></article>)}</div></section></div>
+    {items.map(i => <article key={i.id}><strong>{i.name}</strong> {i.qtyLabel} <span className="urgency">{assessExpiry(i.expiryDate ?? '', localDate())}</span>
+      <button onClick={() => {setEditing(i.id);setName(i.name);setQty(i.qtyLabel);setExpiry(i.expiryDate ?? '')}}>Edit</button>
+      <button onClick={() => { if (save(items.filter(row => row.id !== i.id)) && editing === i.id) { setEditing(null); setName(''); setQty(''); setExpiry('') } }}>Remove</button></article>)}</div></section></div>
 }
 createRoot(document.getElementById('root')!).render(<App/>)
