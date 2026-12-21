@@ -30,6 +30,8 @@ function App() {
   const [message, setMessage] = useState('')
   const [intake, setIntake] = useState('')
   const [preview, setPreview] = useState(false)
+  const [filter,setFilter]=useState('all')
+  const [search,setSearch]=useState('')
   const [name, setName] = useState('')
   const [qty, setQty] = useState('')
   const [expiry, setExpiry] = useState('')
@@ -65,7 +67,7 @@ function App() {
       <button disabled={!ready}>{editing ? 'Save changes' : 'Add item'}</button>
     </form><p role="status">{message}</p></div><div className="panel"><h2 id="inventory">Pantry Inventory</h2><p>Dates are reminders, not a guarantee of food safety.</p>
     {items.length === 0 && <p>No pantry items yet.</p>}
-    {items.map(i => <article key={i.id}><strong>{i.name}</strong> {i.qtyLabel} <span className="urgency">{itemUrgency(i, localDate())}</span>
+    <div className="inventory-tools"><label>Search pantry<input value={search} onChange={e=>setSearch(e.target.value)}/></label><label>Urgency<select value={filter} onChange={e=>setFilter(e.target.value)}>{["all","critical","warning","review","unknown","stable"].map(s=><option key={s}>{s}</option>)}</select></label></div>{items.filter(i=>i.name.toLowerCase().includes(search.trim().toLowerCase())&&(filter==="all"||itemUrgency(i,localDate())===filter)).map(i => <article key={i.id}><strong>{i.name}</strong> {i.qtyLabel} <span className="urgency">{itemUrgency(i, localDate())}</span>
       <button disabled={!!i.openedOn} onClick={()=>save(items.map(row=>row.id===i.id?markOpened(row,localDate()):row))}>{i.openedOn?`Opened ${i.openedOn}`:"Mark opened"}</button><button onClick={() => {setEditing(i.id);setName(i.name);setQty(i.qtyLabel);setExpiry(i.expiryDate ?? '')}}>Edit</button>
       <button onClick={() => { if (save(items.filter(row => row.id !== i.id)) && editing === i.id) { setEditing(null); setName(''); setQty(''); setExpiry('') } }}>Remove</button></article>)}</div><section className="panel" id="rescue"><h2>Rescue planner</h2><p>Review opened or near-expiry ingredients first. This is a rule-based planner, not AI or food safety advice.</p>{items.filter(i=>["critical","warning","review"].includes(itemUrgency(i,localDate()))).map(i=><article key={i.id}><strong>{i.name}</strong><span>{itemUrgency(i,localDate())}</span></article>)}<p>Recipe dataset is not available yet.</p></section></section></div>
 }
