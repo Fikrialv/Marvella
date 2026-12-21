@@ -1,0 +1,16 @@
+create table public.ingredients(id text primary key,name text not null,name_id text not null,category text not null,aliases text[] not null,provenance text not null,shelf_life_status text not null);
+create table public.pantry_items(id uuid primary key default gen_random_uuid(),user_id uuid not null default auth.uid() references auth.users(id) on delete cascade,ingredient_id text references public.ingredients(id),name text not null check(length(trim(name))>0),qty_label text not null default '',expiry_date date,opened_on date,created_at timestamptz not null default now());
+create index pantry_owner_idx on public.pantry_items(user_id);
+create table public.shelf_life_rules(id bigint generated always as identity primary key,ingredient_id text not null references public.ingredients(id),state text not null,storage text not null,min_days integer not null check(min_days>=0),max_days integer not null check(max_days>=min_days),source_url text not null,unique(ingredient_id,state,storage));
+create table public.recipes(id text primary key,name text not null,ingredients jsonb not null,steps jsonb not null,source_url text not null);
+alter table public.ingredients enable row level security;
+alter table public.pantry_items enable row level security;
+alter table public.shelf_life_rules enable row level security;
+alter table public.recipes enable row level security;
+revoke all on public.ingredients,public.pantry_items,public.shelf_life_rules,public.recipes from anon,authenticated;
+grant select on public.ingredients,public.shelf_life_rules,public.recipes to anon,authenticated;
+grant select,insert,update,delete on public.pantry_items to authenticated;
+create policy catalog_read on public.ingredients for select to anon,authenticated using(true);
+create policy rules_read on public.shelf_life_rules for select to anon,authenticated using(true);
+create policy recipes_read on public.recipes for select to anon,authenticated using(true);
+create policy pantry_owner on public.pantry_items for all to authenticated using ((select auth.uid())=user_id) with check ((select auth.uid())=user_id);
